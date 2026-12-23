@@ -329,11 +329,11 @@ export default function AttestationTravail() {
         <section className="panel">
           <div className="form-heading">
             <span className="form-heading__icon"><StudioIcon name="certificate" size={28}/></span>
-            <div><h1>Attestation de travail</h1><p className="subtitle">Recherchez un collaborateur par matricule et générez son attestation d’emploi avec l’historique de ses fonctions.</p></div>
+            <div><h1>Attestation de travail</h1></div>
           </div>
 
           <form className="search" onSubmit={rechercher}>
-            <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="search" size={18}/></span><h2>Rechercher un collaborateur</h2></div>
+
             <label htmlFor="matricule"><StudioIcon name="user" size={16}/> Matricule</label>
             <div className="search-row">
               <input
@@ -355,13 +355,9 @@ export default function AttestationTravail() {
             </p>
           )}
 
-          {!collaborateur && !erreur && !chargement && (
-            <div className="form-empty"><span><StudioIcon name="file" size={26}/></span><div><h3>En attente d’un collaborateur</h3><p>Les informations et les options de génération s’afficheront après la recherche.</p></div></div>
-          )}
-
           {collaborateur && (
             <section className="result" aria-live="polite">
-              <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="user" size={18}/></span><h2>Informations du collaborateur</h2></div>
+
               <div className="person">
                 <span className="person-avatar"><StudioIcon name="user" size={25}/></span>
                 <div>
@@ -442,9 +438,6 @@ export default function AttestationTravail() {
             </section>
           )}
         </section>
-        <footer>
-          Document généré à partir des données enregistrées dans la base.
-        </footer>
       </div>
     </>
   );

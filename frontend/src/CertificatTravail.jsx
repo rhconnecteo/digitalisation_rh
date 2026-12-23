@@ -529,11 +529,11 @@ export default function CertificatTravail() {
       <section className="certificat-page">
         <div className="form-heading">
           <span className="form-heading__icon"><StudioIcon name="award" size={28}/></span>
-          <div><h1>Certificat de travail</h1><p className="subtitle">Recherchez un collaborateur et complétez les informations nécessaires à son certificat de travail.</p></div>
+          <div><h1>Certificat de travail</h1></div>
         </div>
 
         <form className="certificat-search" onSubmit={rechercher}>
-          <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="search" size={18}/></span><h2>Rechercher un collaborateur</h2></div>
+
           <label htmlFor="certificat-matricule"><StudioIcon name="user" size={16}/> Matricule</label>
           <div className="certificat-search-row">
             <input
@@ -551,13 +551,9 @@ export default function CertificatTravail() {
 
         {erreur && <p className="certificat-error" role="alert">{erreur}</p>}
 
-        {!collaborateur && !erreur && !chargement && (
-          <div className="form-empty"><span><StudioIcon name="file" size={26}/></span><div><h3>En attente d’un collaborateur</h3><p>Les informations et les options de génération s’afficheront après la recherche.</p></div></div>
-        )}
-
         {collaborateur && (
           <section className="certificat-result" aria-live="polite">
-            <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="user" size={18}/></span><h2>Informations du collaborateur</h2></div>
+
             <div className="certificat-person">
               <span className="person-avatar"><StudioIcon name="user" size={25}/></span>
               <div>
@@ -656,12 +652,7 @@ export default function CertificatTravail() {
                 Le certificat ne peut pas être généré.
               </p>
             )}
-            <p className="certificat-note">
-              Le statut de contrat est lu depuis la base pour chaque fonction. Les périodes
-              successives de même fonction et de même statut sont regroupées dans le certificat.
-              Renseignez aussi la classification et le groupe professionnel ainsi que la date du
-              dernier jour.
-            </p>
+            <p className="certificat-note">Renseignez la classification, le groupe professionnel et la date du dernier jour.</p>
             <button
               className="certificat-pdf-button"
               type="button"
@@ -679,9 +670,6 @@ export default function CertificatTravail() {
           </section>
         )}
       </section>
-      <footer className="certificat-footer">
-        Document généré à partir des données enregistrées dans la base.
-      </footer>
     </>
   );
 }

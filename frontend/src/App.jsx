@@ -41,7 +41,6 @@ const documents = [
 ];
 
 const groupOf = (doc) => groups.find((group) => group.id === doc.group);
-const readyDocuments = documents.filter((doc) => doc.ready);
 const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 const matches = (doc, query) => normalize(`${doc.label} ${groupOf(doc).label}`).includes(normalize(query));
 const favouriteKey = "rh-studio-favourites-v1";
@@ -54,54 +53,32 @@ function readFavourites() {
 }
 
 function Status({ ready }) {
-  return <span className={`doc-status ${ready ? "is-ready" : "is-pending"}`}><span aria-hidden="true"/>{ready ? "Disponible" : "À venir"}</span>;
+  return ready ? null : <span className="doc-status is-pending">À venir</span>;
 }
 
-function DocCard({ doc, onOpen, favourite, onFavourite, featured = false }) {
+function DocCard({ doc, onOpen, favourite, onFavourite }) {
   const group = groupOf(doc);
   return (
-    <article className={`doc-card tone-${group.tone}${featured ? " doc-card--featured" : ""}`}>
+    <article className={`doc-card tone-${group.tone}`}>
       <button className="doc-card__main" onClick={() => onOpen(doc.id)} type="button">
-        <span className="doc-card__head"><span className="doc-icon"><StudioIcon name={doc.icon} size={22}/></span><Status ready={doc.ready}/></span>
-        <span className="doc-card__title">{doc.label}</span>
-        {featured && <span className="doc-card__description">{doc.description || group.label}</span>}
-        <span className="doc-card__action">{doc.ready ? "Ouvrir le document" : "Voir le module"} <StudioIcon name="arrow" size={16}/></span>
+        <span className="doc-icon"><StudioIcon name={doc.icon} size={21}/></span>
+        <span className="doc-card__copy"><span className="doc-card__title">{doc.label}</span><Status ready={doc.ready}/></span>
+        <StudioIcon name="arrow" size={16}/>
       </button>
       <button type="button" className={`favourite-button${favourite ? " is-favourite" : ""}`} aria-label={`${favourite ? "Retirer des favoris :" : "Ajouter aux favoris :"} ${doc.label}`} aria-pressed={favourite} onClick={() => onFavourite(doc.id)} title={favourite ? "Retirer des favoris" : "Ajouter aux favoris"}><StudioIcon name="star" size={18}/></button>
     </article>
   );
 }
 
-function Home({ filter, setFilter, favourites, toggleFavourite, onOpen, openSearch }) {
-  const isAll = filter === "all";
+function Home({ filter, setFilter, favourites, toggleFavourite, onOpen }) {
   const filtered = filter === "favourites"
     ? documents.filter((doc) => favourites.includes(doc.id))
-    : isAll ? documents : documents.filter((doc) => doc.group === filter);
-  const card = (doc, featured = false) => <DocCard key={doc.id} doc={doc} onOpen={onOpen} favourite={favourites.includes(doc.id)} onFavourite={toggleFavourite} featured={featured}/>;
+    : filter === "all" ? documents : documents.filter((doc) => doc.group === filter);
+  const card = (doc) => <DocCard key={doc.id} doc={doc} onOpen={onOpen} favourite={favourites.includes(doc.id)} onFavourite={toggleFavourite}/>;
   return (
     <div className="studio-home">
-      <section className="welcome">
-        <div className="welcome__copy">
-          <p className="welcome__kicker"><span/> Espace documentaire RH</p>
-          <h1>Les documents RH,<br/><em>en toute simplicité.</em></h1>
-          <p>Retrouvez vos modèles, recherchez un collaborateur et générez vos documents de travail.</p>
-          <button className="welcome__button" type="button" onClick={openSearch}>Trouver un document <StudioIcon name="search" size={18}/></button>
-        </div>
-        <div className="welcome__art" aria-hidden="true">
-          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-          <div className="art-paper art-paper--back"><div/><div/><div/></div>
-          <div className="art-paper art-paper--front"><div className="art-paper__icon"><StudioIcon name="certificate" size={28}/></div><b/><i/><i/><i/><span className="art-signature"/><span className="art-seal"><StudioIcon name="check" size={29}/></span></div>
-          <div className="art-label"><StudioIcon name="file" size={17}/> PDF</div>
-        </div>
-      </section>
-      <div className="overview-stats" aria-label="État du catalogue">
-        <div><span className="stat-icon tone-mint"><StudioIcon name="layers"/></span><span><strong>{documents.length}</strong><small>Types de documents</small></span></div>
-        <div><span className="stat-icon tone-blue"><StudioIcon name="check"/></span><span><strong>{readyDocuments.length}</strong><small>Générateurs disponibles</small></span></div>
-        <div><span className="stat-icon tone-amber"><StudioIcon name="clock"/></span><span><strong>{documents.length - readyDocuments.length}</strong><small>Modules à venir</small></span></div>
-      </div>
-      {isAll && <section className="home-section"><div className="section-heading"><h2>Prêts à utiliser</h2><span>Génération PDF</span></div><div className="featured-grid">{readyDocuments.map((doc) => card(doc, true))}</div></section>}
       <section className="home-section catalogue-section">
-        <div className="section-heading"><h2>Bibliothèque documentaire</h2><span>{filtered.length} document{filtered.length !== 1 ? "s" : ""}</span></div>
+        <div className="section-heading"><h1>Documents RH</h1><span>{filtered.length} document{filtered.length !== 1 ? "s" : ""}</span></div>
         <div className="filter-tabs" aria-label="Filtrer les documents">
           {[{id:"all", label:"Tous"}, {id:"favourites", label:"Favoris"}, ...groups].map((group) => (
             <button key={group.id} type="button" aria-pressed={filter === group.id} className={filter === group.id ? "selected" : ""} onClick={() => setFilter(group.id)}>{group.id === "favourites" && <StudioIcon name="star" size={15}/>} {group.label}</button>
@@ -188,12 +165,12 @@ export default function App() {
             <p className="nav-group__label">{group.label}</p>
             {documents.filter((doc) => doc.group === group.id).map((doc) => (
               <button key={doc.id} className="nav-link" type="button" aria-label={doc.label} aria-current={activeId === doc.id ? "page" : undefined} title={doc.label} onClick={() => choose(doc.id)}>
-                <StudioIcon name={doc.icon} size={18}/><span>{doc.label}</span>{doc.ready && <span className="nav-available" aria-hidden="true"/>}
+                <StudioIcon name={doc.icon} size={18}/><span>{doc.label}</span>
               </button>
             ))}
           </div>)}
         </nav>
-        <div className="studio-sidebar__footer"><img src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/><span>Ressources humaines</span></div>
+        <div className="studio-sidebar__footer"><img src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></div>
       </aside>
       <main className="studio-workspace">
         <header className="studio-header">
@@ -204,9 +181,8 @@ export default function App() {
           <button ref={searchButton} className="global-search" onClick={openSearch} type="button" aria-label="Rechercher un document"><StudioIcon name="search" size={19}/><span>Rechercher un document</span><kbd>Ctrl K</kbd></button>
         </header>
         {active ? <div className="studio-document">
-          <div className="document-toolbar"><button className="back-button" type="button" onClick={() => choose("home")}><StudioIcon name="back" size={17}/> Bibliothèque documentaire</button><Status ready={active.ready}/></div>
-          {active.ready ? <Suspense fallback={<div className="document-loading" role="status">Chargement du document…</div>}><ActiveDocument/></Suspense> : <section className={`pending-page tone-${groupOf(active).tone}`}><span className="doc-icon"><StudioIcon name={active.icon} size={34}/></span><h1>{active.label}</h1><p>Ce module n’est pas encore disponible pour la génération de documents.</p><button type="button" className="primary-button" onClick={() => choose("home")}>Retour à la bibliothèque <StudioIcon name="arrow" size={18}/></button></section>}
-        </div> : <Home filter={filter} setFilter={setFilter} favourites={favourites} toggleFavourite={toggleFavourite} onOpen={choose} openSearch={openSearch}/>}
+          {active.ready ? <Suspense fallback={<div className="document-loading" role="status">Chargement du document…</div>}><ActiveDocument/></Suspense> : <section className={`pending-page tone-${groupOf(active).tone}`}><span className="doc-icon"><StudioIcon name={active.icon} size={34}/></span><h1>{active.label}</h1><p>Ce module est en préparation.</p><button type="button" className="primary-button" onClick={() => choose("home")}>Retour à la bibliothèque <StudioIcon name="arrow" size={18}/></button></section>}
+        </div> : <Home filter={filter} setFilter={setFilter} favourites={favourites} toggleFavourite={toggleFavourite} onOpen={choose}/>}
       </main>
       <dialog className="command-dialog" ref={searchDialog} aria-labelledby="command-heading" onCancel={() => setSearchOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
         <section className="command-content">
