@@ -15,21 +15,26 @@ import RenouvellementPP from "./RenouvellementPP.jsx";
 
 const documents = [
   { id: "attestation-travail", label: "Attestation du travail", group: "Attestations", icon: "certificate", Component: AttestationTravail },
-  { id: "attestation-stage", label: "Attestation du stage", group: "Attestations", icon: "certificate", Component: AttestationStage },
-  { id: "certificat-travail", label: "Certificat de travail", group: "Attestations", icon: "certificate", Component: CertificatTravail },
+  { id: "attestation-stage", label: "Attestation du stage", group: "Attestations", icon: "graduation", Component: AttestationStage },
+  { id: "certificat-travail", label: "Certificat de travail", group: "Attestations", icon: "award", Component: CertificatTravail },
   { id: "confirmation-poste", label: "Confirmation au poste", group: "Contrats & avenants", icon: "check", Component: ConfirmationPoste },
   { id: "avenant-salarial", label: "Avenant salarial", group: "Contrats & avenants", icon: "coin", Component: AvenantSalarial },
   { id: "avenant-contrat", label: "Avenant contrat", group: "Contrats & avenants", icon: "file", Component: AvenantContrat },
   { id: "contrat-travail", label: "Contrat de travail", group: "Contrats & avenants", icon: "briefcase", Component: ContratTravail },
   { id: "renouvellement-pp", label: "Renouvellement PP", group: "Période d’essai", icon: "refresh", Component: RenouvellementPP },
-  { id: "renouvellement-pe", label: "Renouvellement PE", group: "Période d’essai", icon: "refresh", Component: RenouvellementPE },
+  { id: "renouvellement-pe", label: "Renouvellement PE", group: "Période d’essai", icon: "clock", Component: RenouvellementPE },
   { id: "lettre-fin-pe", label: "Lettre de fin PE", group: "Période d’essai", icon: "mail", Component: LettreFinPE },
-  { id: "lettre-fin-pp", label: "Lettre de fin PP", group: "Période d’essai", icon: "mail", Component: LettreFinPP },
+  { id: "lettre-fin-pp", label: "Lettre de fin PP", group: "Période d’essai", icon: "flag", Component: LettreFinPP },
   { id: "mutation", label: "Mutation", group: "Mouvements & courriers", icon: "move", Component: Mutation },
-  { id: "lettre-nomination", label: "Lettre de nomination", group: "Mouvements & courriers", icon: "mail", Component: LettreNomination },
+  { id: "lettre-nomination", label: "Lettre de nomination", group: "Mouvements & courriers", icon: "star", Component: LettreNomination },
 ];
 
 const iconPaths = {
+  graduation: <><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22 9v7"/></>,
+  award: <><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></>,
+  clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  flag: <><path d="M5 21V4m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/></>,
+  star: <><path d="m12 2 3.1 6.3 7 .9-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-.9Z"/></>,
   certificate: <><path d="M7 3.75h7l4.25 4.5v8A2.75 2.75 0 0 1 15.5 19h-8A2.75 2.75 0 0 1 4.75 16.25v-9.75A2.75 2.75 0 0 1 7.5 3.75Z" /><path d="M14 4v5h4.5M8 12h7M8 15h5" /></>,
   check: <><path d="M12 3.5 19 6v5.25c0 4.35-2.95 7.3-7 9.25-4.05-1.95-7-4.9-7-9.25V6l7-2.5Z" /><path d="m8.75 11.75 2.1 2.1 4.4-4.45" /></>,
   coin: <><circle cx="12" cy="12" r="8.25" /><path d="M14.75 8.5c-.55-.65-1.4-1-2.55-1-1.4 0-2.3.7-2.3 1.75 0 2.75 5.2 1.2 5.2 4.35 0 1.2-1.05 2.05-2.75 2.05-1.2 0-2.2-.4-2.9-1.15M12 6v12" /></>,
