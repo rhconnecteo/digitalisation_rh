@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StudioIcon from "./StudioIcon.jsx";
 import { jsPDF } from "jspdf";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 
@@ -25,103 +26,7 @@ function appliquerFormat(pdf, format) {
   pdf.setFontSize(format.taille);
 }
 
-const styles = `
-  :root {
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #182923;
-    background: #f4f6f3;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-width: 320px; min-height: 100vh; }
-  button, input, select { font: inherit; }
-  .page { width: min(100% - 40px, 920px); margin: 64px auto 30px; }
-  .panel {
-    padding: 44px;
-    background: #fff;
-    border: 1px solid #e4eae5;
-    border-radius: 18px;
-    box-shadow: 0 16px 50px rgb(29 57 43 / 7%);
-  }
-  .eyebrow {
-    margin: 0 0 12px;
-    color: #39785a;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .13em;
-  }
-  h1, h2 { font-family: "Segoe UI", Arial, sans-serif; }
-  h1 { margin: 0; font-size: clamp(27px, 4vw, 37px); letter-spacing: -.04em; }
-  .subtitle { max-width: 610px; margin: 12px 0 32px; color: #65736b; line-height: 1.65; }
-  .search label, .options label { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 700; }
-  .search-row { display: flex; gap: 10px; }
-  .search input {
-    flex: 1;
-    min-width: 0;
-    height: 48px;
-    padding: 0 14px;
-    color: #182923;
-    background: #fbfcfb;
-    border: 1px solid #d9e1db;
-    border-radius: 8px;
-    outline: none;
-  }
-  .search input:focus, .options input:focus, .options select:focus {
-    border-color: #39785a;
-    box-shadow: 0 0 0 3px rgb(57 120 90 / 12%);
-  }
-  .search button, .pdf-button {
-    min-height: 48px;
-    padding: 0 19px;
-    color: #fff;
-    background: #286747;
-    border: 0;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .search button:hover, .pdf-button:hover { background: #1e5238; }
-  button:disabled { cursor: wait; opacity: .7; }
-  .message { margin: 18px 0 0; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
-  .error { color: #912e2e; background: #fff0f0; }
-  .result { margin-top: 32px; padding-top: 26px; border-top: 1px solid #e8ede9; }
-  .person { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .person h2 { margin: 0 0 5px; font-size: 20px; }
-  .person p, .current-role { margin: 0; color: #65736b; font-size: 14px; }
-  .count {
-    flex: none;
-    padding: 7px 10px;
-    color: #286747;
-    background: #edf5ef;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .current-role { margin-top: 20px; }
-  .table-wrap { margin: 20px 0; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; }
-  th, td { padding: 12px 10px; border-bottom: 1px solid #e8ede9; font-size: 13px; }
-  th { color: #637169; background: #f7f9f7; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-  .options { display: grid; grid-template-columns: minmax(220px, 1fr); gap: 14px; margin: 20px 0; }
-  .options input, .options select {
-    width: 100%;
-    height: 42px;
-    padding: 0 12px;
-    background: #fbfcfb;
-    border: 1px solid #d9e1db;
-    border-radius: 8px;
-    outline: none;
-  }
-  footer { padding: 18px 8px; color: #7c8981; font-size: 12px; text-align: center; }
-  @media (max-width: 600px) {
-    .page { width: min(100% - 24px, 920px); margin-top: 20px; }
-    .panel { padding: 27px 20px; }
-    .search-row { flex-direction: column; }
-    .search button { width: 100%; }
-    .options { grid-template-columns: 1fr; }
-  }
-`;
+
 
 function formaterDate(date) {
   if (!date) return "—";
@@ -420,18 +325,16 @@ export default function AttestationTravail() {
 
   return (
     <>
-      <style>{styles}</style>
-      <main className="page">
+      <div className="page">
         <section className="panel">
-          <p className="eyebrow">RESSOURCES HUMAINES</p>
-          <h1>Attestations collaborateurs</h1>
-          <p className="subtitle">
-            Recherchez un collaborateur par matricule et générez son attestation
-            d’emploi avec l’historique de ses fonctions.
-          </p>
+          <div className="form-heading">
+            <span className="form-heading__icon"><StudioIcon name="certificate" size={28}/></span>
+            <div><h1>Attestation de travail</h1><p className="subtitle">Recherchez un collaborateur par matricule et générez son attestation d’emploi avec l’historique de ses fonctions.</p></div>
+          </div>
 
           <form className="search" onSubmit={rechercher}>
-            <label htmlFor="matricule">Matricule</label>
+            <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="search" size={18}/></span><h2>Rechercher un collaborateur</h2></div>
+            <label htmlFor="matricule"><StudioIcon name="user" size={16}/> Matricule</label>
             <div className="search-row">
               <input
                 id="matricule"
@@ -441,7 +344,7 @@ export default function AttestationTravail() {
                 placeholder="Ex. CN00275"
               />
               <button type="submit" disabled={chargement}>
-                {chargement ? "Recherche…" : "Rechercher"}
+                <StudioIcon name="search" size={18}/> {chargement ? "Recherche…" : "Rechercher"}
               </button>
             </div>
           </form>
@@ -452,9 +355,15 @@ export default function AttestationTravail() {
             </p>
           )}
 
+          {!collaborateur && !erreur && !chargement && (
+            <div className="form-empty"><span><StudioIcon name="file" size={26}/></span><div><h3>En attente d’un collaborateur</h3><p>Les informations et les options de génération s’afficheront après la recherche.</p></div></div>
+          )}
+
           {collaborateur && (
             <section className="result" aria-live="polite">
+              <div className="form-step-heading"><span className="form-step-heading__mark"><StudioIcon name="user" size={18}/></span><h2>Informations du collaborateur</h2></div>
               <div className="person">
+                <span className="person-avatar"><StudioIcon name="user" size={25}/></span>
                 <div>
                   <h2>{collaborateur.nom_prenoms}</h2>
                   <p>
@@ -474,6 +383,7 @@ export default function AttestationTravail() {
                 </p>
               )}
 
+              <h3 className="table-heading">Historique des fonctions</h3>
               <div className="table-wrap">
                 <table>
                   <thead>
@@ -488,7 +398,7 @@ export default function AttestationTravail() {
                     {collaborateur.evolutions.map((evolution, index) => (
                       <tr key={`${evolution.date_debut_fonction}-${index}`}>
                         <td>{evolution.fonction}</td>
-                        <td>{evolution.statut || "Non renseigné"}</td>
+                        <td><span className={`contract-badge${evolution.statut ? "" : " contract-badge--unknown"}`}>{evolution.statut || "Non renseigné"}</span></td>
                         <td>{formaterDate(evolution.date_debut_fonction)}</td>
                         <td>
                           {evolution.date_depart
@@ -503,7 +413,7 @@ export default function AttestationTravail() {
 
               <div className="options">
                 <div>
-                  <label htmlFor="reference">N° de référence</label>
+                  <label htmlFor="reference"><StudioIcon name="hash" size={16}/> N° de référence</label>
                   <input
                     id="reference"
                     value={reference}
@@ -527,7 +437,7 @@ export default function AttestationTravail() {
                   creerAttestation(collaborateur, { reference })
                 }
               >
-                Télécharger l’attestation PDF
+                <StudioIcon name="download" size={19}/> Télécharger l’attestation PDF
               </button>
             </section>
           )}
@@ -535,7 +445,7 @@ export default function AttestationTravail() {
         <footer>
           Document généré à partir des données enregistrées dans la base.
         </footer>
-      </main>
+      </div>
     </>
   );
 }
