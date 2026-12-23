@@ -19,16 +19,16 @@ button{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,t
 .studio-shell{min-height:100vh}
 .studio-shell--collapsed{--sidebar-width:72px}
 .studio-sidebar{position:fixed;inset:0 auto 0 0;z-index:20;width:var(--sidebar-width);display:flex;flex-direction:column;background:var(--sidebar);color:#b6c6c1;padding:13px 10px 10px;overflow:hidden;transition:width .2s}
-.sidebar-heading{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:5px;flex:none;padding:3px 2px 13px;margin-bottom:9px;border-bottom:1px solid #36514a}
+.sidebar-heading{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:5px;flex:none;padding:3px 2px 13px;margin-bottom:9px;border-bottom:1px solid #36514a}
 .studio-brand{display:flex;align-items:center;gap:9px;padding:3px 0;border:0;background:none;text-align:left;color:white;min-width:0;min-height:54px}
 .brand-mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;background:#dafa91;color:#183c38}
 .brand-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .brand-copy strong{font-size:22px;line-height:1;font-weight:780;letter-spacing:-.045em;white-space:nowrap}
 .brand-logo{display:block;width:98px;height:24px;max-width:100%;object-fit:contain;background:#f7fff9;padding:4px 6px;border-radius:5px}
-.collapse-button,.sidebar-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #4a665d;border-radius:9px;background:#294540;color:#d4e5dc;transition:background .15s,color .15s,border-color .15s,transform .15s}
-.collapse-button:hover,.sidebar-close:hover{background:#dafa91;border-color:#dafa91;color:#19382f}
-.collapse-button:active,.sidebar-close:active{transform:scale(.94)}
-.collapse-button:focus-visible,.sidebar-close:focus-visible{outline-color:#dafa91;outline-offset:2px}
+.sidebar-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #4a665d;border-radius:9px;background:#294540;color:#d4e5dc;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.sidebar-close:hover{background:#dafa91;border-color:#dafa91;color:#19382f}
+.sidebar-close:active{transform:scale(.94)}
+.sidebar-close:focus-visible{outline-color:#dafa91;outline-offset:2px}
 .sidebar-close{display:none}
 .studio-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#41605a transparent;padding:0 1px}
 .nav-link{width:100%;display:flex;align-items:center;gap:11px;min-height:35px;padding:7px 8px;border-radius:7px;border:1px solid transparent;background:transparent;color:#c3d1cc;text-align:left;font-size:12.5px;font-weight:500;line-height:1.1}
@@ -44,8 +44,6 @@ button{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,t
 .studio-shell--collapsed .studio-brand{flex-direction:column;justify-content:center;gap:6px;min-height:0;padding:2px 0}
 .studio-shell--collapsed .brand-copy strong,.studio-shell--collapsed .nav-link>span,.studio-shell--collapsed .nav-group__label{display:none}
 .studio-shell--collapsed .brand-logo{width:51px;height:19px;padding:3px 3px}
-.studio-shell--collapsed .collapse-button{width:40px;height:33px;background:#25443c}
-.studio-shell--collapsed .collapse-button:hover{background:#dafa91}
 .studio-shell--collapsed .nav-link{justify-content:center;padding:0;width:43px;min-height:36px;margin:2px auto;position:relative}
 .studio-shell--collapsed .nav-link>svg{width:21px;height:21px}
 .studio-shell--collapsed .nav-home{margin-bottom:8px}
@@ -59,6 +57,13 @@ button{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,t
 .studio-breadcrumbs>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .studio-breadcrumbs button{background:none;border:0;color:#647170;padding:4px;font-size:12px}
 .studio-breadcrumbs button:hover{color:var(--accent)}
+/* Desktop control lives in the workspace header so it stays outside the sidebar. */
+.studio-breadcrumbs .collapse-button{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;margin-right:3px;border:1px solid #cbded2;border-radius:11px;background:#edf4ed;color:#27634e;box-shadow:0 2px 5px #173b2e0d;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
+.studio-breadcrumbs .collapse-button[aria-expanded="false"]{background:#dafa91;border-color:#b6db75;color:#234330}
+.studio-breadcrumbs .collapse-button:hover{background:#29624f;border-color:#29624f;color:#fff;box-shadow:0 3px 8px #244e4030}
+.studio-breadcrumbs .collapse-button:active{transform:scale(.94)}
+.studio-breadcrumbs .collapse-button:focus-visible{outline:3px solid #398b79;outline-offset:2px}
+
 .global-search{display:flex;gap:9px;align-items:center;border:1px solid #e0e5dd;border-radius:8px;padding:8px 10px;background:#f8f9f6;color:#62706b;font-size:12.5px;white-space:nowrap;flex:none}
 .global-search:hover{background:#eff5eb;border-color:#b5c9b7;color:#244f43}
 kbd{font-family:inherit;font-size:10px;background:white;border:1px solid #e2e7df;border-radius:4px;padding:3px 5px;color:#738078}
@@ -172,7 +177,7 @@ kbd{font-family:inherit;font-size:10px;background:white;border:1px solid #e2e7df
   .studio-shell,.studio-shell--collapsed{--sidebar-width:0px}
   .studio-sidebar,.studio-shell--collapsed .studio-sidebar{width:min(285px,87vw);transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
   .studio-sidebar--open,.studio-shell--collapsed .studio-sidebar--open{transform:translateX(0);visibility:visible}
-  .studio-shell--collapsed .sidebar-heading{grid-template-columns:minmax(0,1fr) 34px;justify-items:stretch;align-items:center;gap:5px;padding:3px 2px 13px;margin-bottom:9px}
+  .sidebar-heading,.studio-shell--collapsed .sidebar-heading{grid-template-columns:minmax(0,1fr) 34px;justify-items:stretch;align-items:center;gap:5px;padding:3px 2px 13px;margin-bottom:9px}
   .studio-shell--collapsed .studio-brand{flex-direction:row;justify-content:flex-start;gap:9px;min-height:54px;padding:3px 0}
   .studio-shell--collapsed .brand-copy strong,.studio-shell--collapsed .nav-group__label,.studio-shell--collapsed .nav-link>span{display:initial}
   .studio-shell--collapsed .brand-logo{width:98px;height:24px;padding:4px 6px}
@@ -180,7 +185,7 @@ kbd{font-family:inherit;font-size:10px;background:white;border:1px solid #e2e7df
   .studio-shell--collapsed .nav-link>svg{width:18px;height:18px}
   .studio-shell--collapsed .nav-home{margin-bottom:10px}
   .studio-shell--collapsed .nav-group{border-bottom:0;padding:0;margin-bottom:9px}
-  .collapse-button,.studio-shell--collapsed .collapse-button{display:none}
+  .studio-breadcrumbs .collapse-button{display:none}
   .sidebar-close{display:grid}
   .mobile-backdrop{display:block;position:fixed;inset:0;z-index:19;background:#102d2c88;border:0}
   .studio-breadcrumbs .mobile-toggle{display:grid;place-items:center;padding:8px;background:#f2f5ef;border:1px solid var(--line);border-radius:7px;flex:none;color:#2c4e42}

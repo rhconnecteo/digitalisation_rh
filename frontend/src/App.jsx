@@ -170,7 +170,6 @@ export default function App() {
             <span className="brand-mark"><StudioIcon name="layers" size={24}/></span>
             <span className="brand-copy"><strong>Digi RH</strong><img className="brand-logo" src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></span>
           </button>
-          <button className="collapse-button" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} aria-expanded={!collapsed} aria-controls="digi-rh-navigation" onClick={() => setCollapsed((value) => !value)}><StudioIcon name={collapsed ? "expand" : "collapse"} size={21}/></button>
           <button className="sidebar-close" type="button" aria-label="Fermer le menu latéral" onClick={() => setMobileOpen(false)}><StudioIcon name="close" size={21}/></button>
         </div>
         <nav id="digi-rh-navigation" className="studio-nav" aria-label="Documents RH">
@@ -188,6 +187,7 @@ export default function App() {
       <main className="studio-workspace">
         <header className="studio-header">
           <div className="studio-breadcrumbs">
+            <button className="collapse-button" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} aria-expanded={!collapsed} aria-controls="digi-rh-navigation" onClick={() => setCollapsed((value) => !value)}><StudioIcon name={collapsed ? "expand" : "collapse"} size={23}/></button>
             <button className="mobile-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><StudioIcon name="menu"/></button>
             {active ? <><button type="button" onClick={() => choose("home")}>Accueil</button><StudioIcon name="chevron" size={15}/><span>{groupOf(active).label}</span><StudioIcon name="chevron" size={15}/><strong>{active.label}</strong></> : <strong>Accueil</strong>}
           </div>
