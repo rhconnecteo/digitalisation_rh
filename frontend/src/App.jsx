@@ -43,7 +43,14 @@ const documents = [
 const groupOf = (doc) => groups.find((group) => group.id === doc.group);
 const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 const matches = (doc, query) => normalize(`${doc.label} ${groupOf(doc).label}`).includes(normalize(query));
+// Preserve saved favourites from the previous interface.
 const favouriteKey = "rh-studio-favourites-v1";
+const sidebarKey = "digi-rh-sidebar-collapsed-v1";
+
+function readCollapsed() {
+  try { return localStorage.getItem(sidebarKey) === "true"; }
+  catch { return false; }
+}
 
 function readFavourites() {
   try {
@@ -93,7 +100,7 @@ function Home({ filter, setFilter, favourites, toggleFavourite, onOpen }) {
 export default function App() {
   const [activeId, setActiveId] = useState("home");
   const [filter, setFilter] = useState("all");
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [favourites, setFavourites] = useState(readFavourites);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -108,6 +115,10 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem(favouriteKey, JSON.stringify(favourites)); } catch { /* local storage can be disabled */ }
   }, [favourites]);
+
+  useEffect(() => {
+    try { localStorage.setItem(sidebarKey, String(collapsed)); } catch { /* local storage can be disabled */ }
+  }, [collapsed]);
 
   useEffect(() => {
     function onKeyDown(event) {
@@ -154,12 +165,15 @@ export default function App() {
     <div className={`studio-shell${collapsed ? " studio-shell--collapsed" : ""}`}>
       {mobileOpen && <button className="mobile-backdrop" type="button" aria-label="Fermer le menu" onClick={() => setMobileOpen(false)}/>}
       <aside className={`studio-sidebar${mobileOpen ? " studio-sidebar--open" : ""}`} aria-label="Menu principal">
-        <button className="studio-brand" type="button" onClick={() => choose("home")} aria-label="RH Studio – accueil">
-          <span className="brand-mark"><StudioIcon name="layers" size={24}/></span>
-          <span className="brand-copy"><strong>RH Studio</strong><small>CONNECTEO</small></span>
-        </button>
-        <button className="collapse-button" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} onClick={() => setCollapsed((value) => !value)}><StudioIcon name={collapsed ? "expand" : "collapse"} size={17}/></button>
-        <nav className="studio-nav" aria-label="Documents RH">
+        <div className="sidebar-heading">
+          <button className="studio-brand" type="button" onClick={() => choose("home")} aria-label="Digi RH – accueil">
+            <span className="brand-mark"><StudioIcon name="layers" size={24}/></span>
+            <span className="brand-copy"><strong>Digi RH</strong><img className="brand-logo" src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></span>
+          </button>
+          <button className="collapse-button" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} aria-expanded={!collapsed} aria-controls="digi-rh-navigation" onClick={() => setCollapsed((value) => !value)}><StudioIcon name={collapsed ? "expand" : "collapse"} size={21}/></button>
+          <button className="sidebar-close" type="button" aria-label="Fermer le menu latéral" onClick={() => setMobileOpen(false)}><StudioIcon name="close" size={21}/></button>
+        </div>
+        <nav id="digi-rh-navigation" className="studio-nav" aria-label="Documents RH">
           <button className="nav-link nav-home" type="button" aria-label="Accueil" aria-current={activeId === "home" ? "page" : undefined} title="Accueil" onClick={() => choose("home")}><StudioIcon name="home" size={19}/><span>Accueil</span></button>
           {groups.map((group) => <div className={`nav-group tone-${group.tone}`} key={group.id}>
             <p className="nav-group__label">{group.label}</p>
@@ -170,7 +184,6 @@ export default function App() {
             ))}
           </div>)}
         </nav>
-        <div className="studio-sidebar__footer"><img src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></div>
       </aside>
       <main className="studio-workspace">
         <header className="studio-header">

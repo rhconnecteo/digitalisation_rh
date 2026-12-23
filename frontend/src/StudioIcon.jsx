@@ -26,8 +26,8 @@ const iconPaths = {
   refresh: <><path d="M19 8a7.5 7.5 0 0 0-13.25-2L4 8" /><path d="M4 4.5V8h3.5M5 16a7.5 7.5 0 0 0 13.25 2L20 16" /><path d="M20 19.5V16h-3.5" /></>,
   mail: <><rect x="3.5" y="5" width="17" height="14" rx="2" /><path d="m4.5 7 7.5 5.5L19.5 7" /></>,
   move: <><path d="M4 8h12.5a3.5 3.5 0 0 1 0 7H7" /><path d="m10 5-3 3 3 3M14 12l3 3-3 3" /></>,
-  collapse: <><path d="m14.5 6-6 6 6 6" /><path d="M19 5v14" /></>,
-  expand: <><path d="m9.5 6 6 6-6 6" /><path d="M5 5v14" /></>,
+  collapse: <><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m7-10-3 3 3 3"/></>,
+  expand: <><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m4-10 3 3-3 3"/></>,
   menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
 };
 

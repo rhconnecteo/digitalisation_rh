@@ -1,4 +1,4 @@
-/* RH Studio — design system éditorial. Aucun service ou police externe. */
+/* Digi RH — design system éditorial. Aucun service ou police externe. */
 :root {
   font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
   color: #202b2d; background: #f4f5f1; font-synthesis: none;
@@ -17,15 +17,19 @@ button, input, select{ -webkit-tap-highlight-color:transparent }
 button{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .15s}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .studio-shell{min-height:100vh}
-.studio-shell--collapsed{--sidebar-width:76px}
+.studio-shell--collapsed{--sidebar-width:72px}
 .studio-sidebar{position:fixed;inset:0 auto 0 0;z-index:20;width:var(--sidebar-width);display:flex;flex-direction:column;background:var(--sidebar);color:#b6c6c1;padding:13px 10px 10px;overflow:hidden;transition:width .2s}
-.studio-brand{display:flex;align-items:center;gap:11px;padding:5px 7px 12px;border:0;background:none;text-align:left;color:white;flex:none;min-height:58px}
+.sidebar-heading{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:5px;flex:none;padding:3px 2px 13px;margin-bottom:9px;border-bottom:1px solid #36514a}
+.studio-brand{display:flex;align-items:center;gap:9px;padding:3px 0;border:0;background:none;text-align:left;color:white;min-width:0;min-height:54px}
 .brand-mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;background:#dafa91;color:#183c38}
-.brand-copy{min-width:0;white-space:nowrap;display:flex;flex-direction:column;line-height:1.15}
-.brand-copy strong{font-size:19px;font-weight:750;letter-spacing:-.045em}
-.brand-copy small{font-size:9px;letter-spacing:.19em;font-weight:700;color:#b2c8c1;margin-top:5px}
-.collapse-button{position:absolute;right:10px;top:19px;display:grid;place-items:center;background:#203b38;color:#b1c7c1;border:1px solid #38524d;border-radius:7px;width:29px;height:29px}
-.collapse-button:hover{background:#345550;color:white}
+.brand-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.brand-copy strong{font-size:22px;line-height:1;font-weight:780;letter-spacing:-.045em;white-space:nowrap}
+.brand-logo{display:block;width:98px;height:24px;max-width:100%;object-fit:contain;background:#f7fff9;padding:4px 6px;border-radius:5px}
+.collapse-button,.sidebar-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #4a665d;border-radius:9px;background:#294540;color:#d4e5dc;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.collapse-button:hover,.sidebar-close:hover{background:#dafa91;border-color:#dafa91;color:#19382f}
+.collapse-button:active,.sidebar-close:active{transform:scale(.94)}
+.collapse-button:focus-visible,.sidebar-close:focus-visible{outline-color:#dafa91;outline-offset:2px}
+.sidebar-close{display:none}
 .studio-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#41605a transparent;padding:0 1px}
 .nav-link{width:100%;display:flex;align-items:center;gap:11px;min-height:35px;padding:7px 8px;border-radius:7px;border:1px solid transparent;background:transparent;color:#c3d1cc;text-align:left;font-size:12.5px;font-weight:500;line-height:1.1}
 .nav-link>svg{flex:none;color:var(--nav-color,#bfcec7)}
@@ -36,16 +40,17 @@ button{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,t
 .nav-home{min-height:36px;margin-bottom:10px;font-size:13.5px}
 .nav-group{margin:0 0 9px}
 .nav-group__label{font-size:10px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#91ada3;margin:0 7px 5px;white-space:nowrap}
-.studio-sidebar__footer{display:flex;gap:5px;flex-direction:column;border-top:1px solid #38514b;margin-top:8px;padding:12px 8px 2px;flex:none}
-.studio-sidebar__footer img{width:103px;object-fit:contain;background:#f7fff9;padding:5px 7px;border-radius:5px}
-.studio-sidebar__footer span{font-size:11px;color:#9db6ae;white-space:nowrap}
-.studio-shell--collapsed .brand-copy,.studio-shell--collapsed .nav-link>span,.studio-shell--collapsed .nav-group__label,.studio-shell--collapsed .studio-sidebar__footer span{display:none}
-.studio-shell--collapsed .nav-link{justify-content:center;padding:8px 0;position:relative}
-.studio-shell--collapsed .studio-brand{justify-content:center;padding:5px 0 47px;min-height:96px}
-.studio-shell--collapsed .collapse-button{top:65px;right:22px}
-.studio-shell--collapsed .studio-sidebar__footer{padding:10px 0 2px;align-items:center}
-.studio-shell--collapsed .studio-sidebar__footer img{width:49px;padding:4px 3px}
-.studio-shell--collapsed .nav-group{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #38514b}
+.studio-shell--collapsed .sidebar-heading{grid-template-columns:1fr;justify-items:center;padding:1px 0 10px;gap:7px;margin-bottom:9px}
+.studio-shell--collapsed .studio-brand{flex-direction:column;justify-content:center;gap:6px;min-height:0;padding:2px 0}
+.studio-shell--collapsed .brand-copy strong,.studio-shell--collapsed .nav-link>span,.studio-shell--collapsed .nav-group__label{display:none}
+.studio-shell--collapsed .brand-logo{width:51px;height:19px;padding:3px 3px}
+.studio-shell--collapsed .collapse-button{width:40px;height:33px;background:#25443c}
+.studio-shell--collapsed .collapse-button:hover{background:#dafa91}
+.studio-shell--collapsed .nav-link{justify-content:center;padding:0;width:43px;min-height:36px;margin:2px auto;position:relative}
+.studio-shell--collapsed .nav-link>svg{width:21px;height:21px}
+.studio-shell--collapsed .nav-home{margin-bottom:8px}
+.studio-shell--collapsed .nav-group{margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #38514b}
+.studio-shell--collapsed .nav-group:last-child{border-bottom:0}
 .studio-workspace{margin-left:var(--sidebar-width);min-height:100vh;min-width:0;transition:margin .2s}
 .studio-header{position:sticky;top:0;z-index:10;min-height:56px;background:#fffffff2;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 18px}
 .studio-breadcrumbs{display:flex;align-items:center;gap:9px;min-width:0;color:#7d8783;font-size:12px}
@@ -155,13 +160,16 @@ kbd{font-family:inherit;font-size:10px;background:white;border:1px solid #e2e7df
   .studio-shell,.studio-shell--collapsed{--sidebar-width:0px}
   .studio-sidebar,.studio-shell--collapsed .studio-sidebar{width:min(285px,87vw);transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
   .studio-sidebar--open,.studio-shell--collapsed .studio-sidebar--open{transform:translateX(0);visibility:visible}
-  .studio-shell--collapsed .brand-copy,.studio-shell--collapsed .nav-group__label,.studio-shell--collapsed .nav-link>span,.studio-shell--collapsed .studio-sidebar__footer span{display:initial}
-  .studio-shell--collapsed .studio-brand{justify-content:flex-start;padding:5px 7px 12px;min-height:58px}
-  .studio-shell--collapsed .nav-link{justify-content:flex-start;padding:7px 8px}
-  .studio-shell--collapsed .studio-sidebar__footer{align-items:flex-start;padding:12px 8px 2px}
-  .studio-shell--collapsed .studio-sidebar__footer img{width:103px;padding:5px 7px}
-  .studio-shell--collapsed .nav-group{border-bottom:0;padding:0}
-  .collapse-button{display:none}
+  .studio-shell--collapsed .sidebar-heading{grid-template-columns:minmax(0,1fr) 34px;justify-items:stretch;align-items:center;gap:5px;padding:3px 2px 13px;margin-bottom:9px}
+  .studio-shell--collapsed .studio-brand{flex-direction:row;justify-content:flex-start;gap:9px;min-height:54px;padding:3px 0}
+  .studio-shell--collapsed .brand-copy strong,.studio-shell--collapsed .nav-group__label,.studio-shell--collapsed .nav-link>span{display:initial}
+  .studio-shell--collapsed .brand-logo{width:98px;height:24px;padding:4px 6px}
+  .studio-shell--collapsed .nav-link{justify-content:flex-start;width:100%;min-height:35px;margin:0;padding:7px 8px}
+  .studio-shell--collapsed .nav-link>svg{width:18px;height:18px}
+  .studio-shell--collapsed .nav-home{margin-bottom:10px}
+  .studio-shell--collapsed .nav-group{border-bottom:0;padding:0;margin-bottom:9px}
+  .collapse-button,.studio-shell--collapsed .collapse-button{display:none}
+  .sidebar-close{display:grid}
   .mobile-backdrop{display:block;position:fixed;inset:0;z-index:19;background:#102d2c88;border:0}
   .studio-breadcrumbs .mobile-toggle{display:grid;place-items:center;padding:8px;background:#f2f5ef;border:1px solid var(--line);border-radius:7px;flex:none;color:#2c4e42}
   .studio-header{min-height:54px}
