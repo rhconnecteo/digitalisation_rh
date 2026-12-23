@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import AvenantContrat from "./AvenantContrat.jsx";
 import AvenantSalarial from "./AvenantSalarial.jsx";
 import AttestationStage from "./AttestationStage.jsx";
-import ConfirmationPoste from "./ConfirmationPoste.jsx";
 import ContratTravail from "./ContratTravail.jsx";
 import LettreFinPE from "./LettreFinPE.jsx";
 import LettreFinPP from "./LettreFinPP.jsx";
@@ -16,6 +15,7 @@ import "./studio.css";
 
 const AttestationTravail = lazy(() => import("./AttestationTravail.jsx"));
 const CertificatTravail = lazy(() => import("./CertificatTravail.jsx"));
+const ConfirmationPoste = lazy(() => import("./ConfirmationPoste.jsx"));
 
 const groups = [
   { id: "attestations", label: "Attestations", tone: "mint", icon: "award" },
@@ -28,7 +28,7 @@ const documents = [
   { id: "attestation-travail", label: "Attestation de travail", group: "attestations", icon: "certificate", description: "Attestation d’emploi et historique des fonctions.", Component: AttestationTravail, ready: true },
   { id: "attestation-stage", label: "Attestation de stage", group: "attestations", icon: "graduation", Component: AttestationStage },
   { id: "certificat-travail", label: "Certificat de travail", group: "attestations", icon: "award", description: "Certificat avec périodes, classification et groupe professionnel.", Component: CertificatTravail, ready: true },
-  { id: "confirmation-poste", label: "Confirmation au poste", group: "contrats", icon: "check", Component: ConfirmationPoste },
+  { id: "confirmation-poste", label: "Confirmation au poste", group: "contrats", icon: "check", Component: ConfirmationPoste, ready: true },
   { id: "avenant-salarial", label: "Avenant salarial", group: "contrats", icon: "coin", Component: AvenantSalarial },
   { id: "avenant-contrat", label: "Avenant contrat", group: "contrats", icon: "file", Component: AvenantContrat },
   { id: "contrat-travail", label: "Contrat de travail", group: "contrats", icon: "briefcase", Component: ContratTravail },
