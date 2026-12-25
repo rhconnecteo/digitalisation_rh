@@ -12,6 +12,7 @@
   "dependencies": {
     "jspdf": "^3.0.1",
     "jspdf-autotable": "^5.0.2",
+    "pdfjs-dist": "5.7.284",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

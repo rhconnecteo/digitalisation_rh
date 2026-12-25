@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StudioIcon from "./StudioIcon.jsx";
 import { jsPDF } from "jspdf";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 import { AXIAN_LOGO_BASE64 } from "./axianLogo.js";
@@ -22,87 +23,7 @@ const ADRESSE = [
 const COULEUR_BANDEAU = [10, 186, 181];
 const ESPACE_INSECABLE = "\u00A0";
 
-const styles = `
-  .certificat-page {
-    width: min(100% - 40px, 960px);
-    margin: 44px auto 30px;
-    padding: 44px;
-    color: #182923;
-    background: #fff;
-    border: 1px solid #e4eae5;
-    border-radius: 18px;
-    box-shadow: 0 16px 50px rgb(29 57 43 / 7%);
-    font-family: "Segoe UI", Arial, sans-serif;
-  }
-  .certificat-page *, .certificat-page *::before, .certificat-page *::after { box-sizing: border-box; }
-  .certificat-page .eyebrow { margin: 0 0 12px; color: #39785a; font-size: 12px; font-weight: 700; letter-spacing: .13em; }
-  .certificat-page h1 { margin: 0; font-size: clamp(27px, 4vw, 37px); letter-spacing: -.04em; }
-  .certificat-page .subtitle { max-width: 610px; margin: 12px 0 32px; color: #65736b; line-height: 1.65; }
-  .certificat-search label, .certificat-options label { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 700; }
-  .certificat-search-row { display: flex; gap: 10px; }
-  .certificat-page input, .certificat-page select {
-    min-width: 0;
-    height: 44px;
-    padding: 0 12px;
-    color: #182923;
-    background: #fbfcfb;
-    border: 1px solid #d9e1db;
-    border-radius: 8px;
-    outline: none;
-    font: inherit;
-  }
-  .certificat-search-row input { flex: 1; height: 48px; }
-  .certificat-page input:focus, .certificat-page select:focus { border-color: #39785a; box-shadow: 0 0 0 3px rgb(57 120 90 / 12%); }
-  .certificat-search button, .certificat-pdf-button {
-    min-height: 48px;
-    padding: 0 19px;
-    color: #fff;
-    background: #286747;
-    border: 0;
-    border-radius: 8px;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .certificat-search button:hover, .certificat-pdf-button:hover { background: #1e5238; }
-  .certificat-page button:disabled { cursor: not-allowed; opacity: .6; }
-  .certificat-error { margin: 18px 0 0; padding: 12px 14px; color: #912e2e; background: #fff0f0; border-radius: 8px; font-size: 14px; }
-  .certificat-result { margin-top: 32px; padding-top: 26px; border-top: 1px solid #e8ede9; }
-  .certificat-person { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .certificat-person h2 { margin: 0 0 5px; font-size: 20px; }
-  .certificat-person p { margin: 0; color: #65736b; font-size: 14px; }
-  .certificat-history { margin-top: 24px; }
-  .certificat-history h3 { margin: 0 0 10px; font-size: 15px; }
-  .certificat-table-wrap { overflow-x: auto; }
-  .certificat-history-table { width: 100%; border-collapse: collapse; text-align: left; }
-  .certificat-history-table th, .certificat-history-table td { padding: 8px 8px; border-bottom: 1px solid #e8ede9; font-size: 13px; vertical-align: middle; }
-  .certificat-history-table th { color: #637169; background: #f7f9f7; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-  .certificat-history-table input { width: 100%; min-width: 90px; height: 36px; }
-  .certificat-link-button {
-    margin-top: 10px;
-    padding: 0;
-    color: #286747;
-    background: none;
-    border: 0;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .certificat-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
-  .certificat-options > div { min-width: 0; }
-  .certificat-options input, .certificat-options select { width: 100%; }
-  .certificat-note { margin: -8px 0 20px; color: #718078; font-size: 12px; line-height: 1.5; }
-  .certificat-pdf-button { width: 100%; }
-  .certificat-footer { padding: 18px 8px; color: #7c8981; font-size: 12px; text-align: center; }
-  @media (max-width: 700px) {
-    .certificat-page { width: min(100% - 24px, 960px); margin-top: 20px; padding: 27px 20px; }
-    .certificat-search-row { flex-direction: column; }
-    .certificat-search button { width: 100%; }
-    .certificat-options { grid-template-columns: 1fr; }
-  }
-`;
+
 
 function formaterDate(date) {
   if (!date) return "";
@@ -525,10 +446,10 @@ function creerCertificat(collaborateur, options) {
   pdf.setTextColor(0);
 
   const nomFichier = collaborateur.matricule.replace(/[^a-zA-Z0-9_-]/g, "_");
-  pdf.save(`certificat-travail-${nomFichier}.pdf`);
+  return { bytes: pdf.output("arraybuffer"), filename: `certificat-travail-${nomFichier}.pdf`, title: "Certificat de travail" };
 }
 
-export default function CertificatTravail() {
+export default function CertificatTravail({ onPreview }) {
   const [matricule, setMatricule] = useState("");
   const [collaborateur, setCollaborateur] = useState(null);
   const [erreur, setErreur] = useState("");
@@ -605,16 +526,15 @@ export default function CertificatTravail() {
 
   return (
     <>
-      <style>{styles}</style>
-      <main className="certificat-page">
-        <p className="eyebrow">RESSOURCES HUMAINES</p>
-        <h1>Certificat de travail</h1>
-        <p className="subtitle">
-          Recherchez un collaborateur et générez son certificat de travail au format PDF.
-        </p>
+      <section className="certificat-page">
+        <div className="form-heading">
+          <span className="form-heading__icon"><StudioIcon name="award" size={28}/></span>
+          <div><h1>Certificat de travail</h1></div>
+        </div>
 
         <form className="certificat-search" onSubmit={rechercher}>
-          <label htmlFor="certificat-matricule">Matricule</label>
+
+          <label htmlFor="certificat-matricule"><StudioIcon name="user" size={16}/> Matricule</label>
           <div className="certificat-search-row">
             <input
               id="certificat-matricule"
@@ -624,7 +544,7 @@ export default function CertificatTravail() {
               placeholder="Ex. CN00275"
             />
             <button type="submit" disabled={chargement}>
-              {chargement ? "Recherche…" : "Rechercher"}
+              <StudioIcon name="search" size={18}/> {chargement ? "Recherche…" : "Rechercher"}
             </button>
           </div>
         </form>
@@ -633,7 +553,9 @@ export default function CertificatTravail() {
 
         {collaborateur && (
           <section className="certificat-result" aria-live="polite">
+
             <div className="certificat-person">
+              <span className="person-avatar"><StudioIcon name="user" size={25}/></span>
               <div>
                 <h2>{collaborateur.nom_prenoms}</h2>
                 <p>Matricule <strong>{collaborateur.matricule}</strong></p>
@@ -660,7 +582,7 @@ export default function CertificatTravail() {
                         {evolutions.map((evolution, index) => (
                           <tr key={`${evolution.date_debut_fonction}-${index}`}>
                             <td>{evolution.fonction}</td>
-                            <td>{evolution.statut || "Non renseigné"}</td>
+                            <td><span className={`contract-badge${evolution.statut ? "" : " contract-badge--unknown"}`}>{evolution.statut || "Non renseigné"}</span></td>
                             <td>{formaterDate(evolution.date_debut_fonction) || "Non renseignée"}</td>
                             <td>{formaterDate(evolution.date_depart) || "Jusqu’à ce jour"}</td>
                             <td>
@@ -705,7 +627,7 @@ export default function CertificatTravail() {
 
             <div className="certificat-options">
               <div>
-                <label htmlFor="certificat-reference">N° de référence</label>
+                <label htmlFor="certificat-reference"><StudioIcon name="hash" size={16}/> N° de référence</label>
                 <input
                   id="certificat-reference"
                   value={reference}
@@ -714,7 +636,7 @@ export default function CertificatTravail() {
                 />
               </div>
               <div>
-                <label htmlFor="certificat-dernier-jour">Date du dernier jour</label>
+                <label htmlFor="certificat-dernier-jour"><StudioIcon name="calendar" size={16}/> Date du dernier jour</label>
                 <input
                   id="certificat-dernier-jour"
                   type="date"
@@ -730,32 +652,21 @@ export default function CertificatTravail() {
                 Le certificat ne peut pas être généré.
               </p>
             )}
-            <p className="certificat-note">
-              Le statut de contrat est lu depuis la base pour chaque fonction. Les périodes
-              successives de même fonction et de même statut sont regroupées dans le certificat.
-              Renseignez aussi la classification et le groupe professionnel ainsi que la date du
-              dernier jour.
-            </p>
+            <p className="certificat-note">Renseignez la classification, le groupe professionnel et la date du dernier jour.</p>
             <button
               className="certificat-pdf-button"
               type="button"
               disabled={!peutGenerer || !civiliteDepuisSexe(collaborateur.sexe)}
-              onClick={() =>
-                creerCertificat(collaborateur, {
-                  reference,
-                  dernierJour,
-                  postes,
-                })
-              }
+              onClick={() => {
+                try { onPreview(creerCertificat(collaborateur, { reference, dernierJour, postes })); }
+                catch (cause) { setErreur(cause.message || "Impossible de générer le PDF."); }
+              }}
             >
-              Télécharger le certificat PDF
+              <StudioIcon name="eye" size={19}/> Aperçu du certificat PDF
             </button>
           </section>
         )}
-      </main>
-      <footer className="certificat-footer">
-        Document généré à partir des données enregistrées dans la base.
-      </footer>
+      </section>
     </>
   );
 }
