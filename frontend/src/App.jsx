@@ -16,6 +16,7 @@ import "./studio.css";
 const AttestationTravail = lazy(() => import("./AttestationTravail.jsx"));
 const CertificatTravail = lazy(() => import("./CertificatTravail.jsx"));
 const ConfirmationPoste = lazy(() => import("./ConfirmationPoste.jsx"));
+const PdfPreview = lazy(() => import("./PdfPreview.jsx"));
 
 const groups = [
   { id: "attestations", label: "Attestations", tone: "mint", icon: "award" },
@@ -105,8 +106,11 @@ export default function App() {
   const [favourites, setFavourites] = useState(readFavourites);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [preview, setPreview] = useState(null);
+  const [railTooltip, setRailTooltip] = useState(null);
   const searchInput = useRef(null);
   const searchButton = useRef(null);
+  const mobileSearchButton = useRef(null);
   const searchDialog = useRef(null);
   const active = documents.find((doc) => doc.id === activeId);
   const ActiveDocument = active?.Component;
@@ -122,7 +126,7 @@ export default function App() {
 
   useEffect(() => {
     function onKeyDown(event) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !document.querySelector(".pdf-preview-dialog[open]")) {
         event.preventDefault();
         setQuery("");
         setSearchOpen(true);
@@ -140,11 +144,14 @@ export default function App() {
       searchInput.current?.focus();
     } else if (!searchOpen && dialog.open) {
       dialog.close();
-      searchButton.current?.focus();
+      const button = searchButton.current;
+      if (button?.getClientRects().length && getComputedStyle(button).visibility !== "hidden") button.focus();
+      else mobileSearchButton.current?.focus();
     }
   }, [searchOpen]);
 
   function choose(id) {
+    setRailTooltip(null);
     setActiveId(id);
     if (id === "home") setFilter("all");
     setMobileOpen(false);
@@ -156,7 +163,28 @@ export default function App() {
     setFavourites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   }
 
+  function showRailTooltip(event, label) {
+    if (!collapsed || !window.matchMedia("(min-width: 821px)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setRailTooltip({ label, top: rect.top + rect.height / 2, left: rect.right + 30 });
+  }
+
+  function tooltipEvents(label) {
+    return {
+      onPointerEnter: (event) => showRailTooltip(event, label),
+      onPointerLeave: () => setRailTooltip(null),
+      onFocus: (event) => showRailTooltip(event, label),
+      onBlur: () => setRailTooltip(null),
+    };
+  }
+
+  function toggleSidebar() {
+    setRailTooltip(null);
+    setCollapsed((value) => !value);
+  }
+
   function openSearch() {
+    setRailTooltip(null);
     setQuery("");
     setSearchOpen(true);
   }
@@ -164,6 +192,7 @@ export default function App() {
   return (
     <div className={`studio-shell${collapsed ? " studio-shell--collapsed" : ""}`}>
       {mobileOpen && <button className="mobile-backdrop" type="button" aria-label="Fermer le menu" onClick={() => setMobileOpen(false)}/>}
+      <button className="collapse-button glass-toggle" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} aria-expanded={!collapsed} aria-controls="digi-rh-navigation" onClick={toggleSidebar}><StudioIcon name="chevron" size={19}/></button>
       <aside className={`studio-sidebar${mobileOpen ? " studio-sidebar--open" : ""}`} aria-label="Menu principal">
         <div className="sidebar-heading">
           <button className="studio-brand" type="button" onClick={() => choose("home")} aria-label="Digi RH – accueil">
@@ -172,31 +201,33 @@ export default function App() {
           </button>
           <button className="sidebar-close" type="button" aria-label="Fermer le menu latéral" onClick={() => setMobileOpen(false)}><StudioIcon name="close" size={21}/></button>
         </div>
-        <nav id="digi-rh-navigation" className="studio-nav" aria-label="Documents RH">
-          <button className="nav-link nav-home" type="button" aria-label="Accueil" aria-current={activeId === "home" ? "page" : undefined} title="Accueil" onClick={() => choose("home")}><StudioIcon name="home" size={19}/><span>Accueil</span></button>
+        <button ref={searchButton} className="sidebar-search" type="button" aria-label="Rechercher un document" onClick={openSearch} {...tooltipEvents("Rechercher un document")}><StudioIcon name="search" size={19}/><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+        <nav id="digi-rh-navigation" className="studio-nav" aria-label="Documents RH" onScroll={() => setRailTooltip(null)}>
+          <button className="nav-link nav-home" type="button" aria-label="Accueil" aria-current={activeId === "home" ? "page" : undefined} title={collapsed ? undefined : "Accueil"} {...tooltipEvents("Accueil")} onClick={() => choose("home")}><StudioIcon name="home" size={19}/><span>Accueil</span></button>
           {groups.map((group) => <div className={`nav-group tone-${group.tone}`} key={group.id}>
             <p className="nav-group__label">{group.label}</p>
             {documents.filter((doc) => doc.group === group.id).map((doc) => (
-              <button key={doc.id} className="nav-link" type="button" aria-label={doc.label} aria-current={activeId === doc.id ? "page" : undefined} title={doc.label} onClick={() => choose(doc.id)}>
+              <button key={doc.id} className="nav-link" type="button" aria-label={doc.label} aria-current={activeId === doc.id ? "page" : undefined} title={collapsed ? undefined : doc.label} {...tooltipEvents(doc.label)} onClick={() => choose(doc.id)}>
                 <StudioIcon name={doc.icon} size={18}/><span>{doc.label}</span>
               </button>
             ))}
           </div>)}
         </nav>
       </aside>
+      {railTooltip && collapsed && !mobileOpen && <div className="rail-tooltip" style={{top: railTooltip.top, left: railTooltip.left}} aria-hidden="true">{railTooltip.label}</div>}
       <main className="studio-workspace">
         <header className="studio-header">
           <div className="studio-breadcrumbs">
-            <button className="collapse-button" type="button" aria-label={collapsed ? "Développer le menu" : "Réduire le menu"} title={collapsed ? "Développer le menu" : "Réduire le menu"} aria-expanded={!collapsed} aria-controls="digi-rh-navigation" onClick={() => setCollapsed((value) => !value)}><StudioIcon name={collapsed ? "expand" : "collapse"} size={23}/></button>
             <button className="mobile-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><StudioIcon name="menu"/></button>
             {active ? <><button type="button" onClick={() => choose("home")}>Accueil</button><StudioIcon name="chevron" size={15}/><span>{groupOf(active).label}</span><StudioIcon name="chevron" size={15}/><strong>{active.label}</strong></> : <strong>Accueil</strong>}
           </div>
-          <button ref={searchButton} className="global-search" onClick={openSearch} type="button" aria-label="Rechercher un document"><StudioIcon name="search" size={19}/><span>Rechercher un document</span><kbd>Ctrl K</kbd></button>
+          <button ref={mobileSearchButton} className="global-search" onClick={openSearch} type="button" aria-label="Rechercher un document"><StudioIcon name="search" size={19}/><span>Rechercher un document</span><kbd>Ctrl K</kbd></button>
         </header>
         {active ? <div className="studio-document">
-          {active.ready ? <Suspense fallback={<div className="document-loading" role="status">Chargement du document…</div>}><ActiveDocument/></Suspense> : <section className={`pending-page tone-${groupOf(active).tone}`}><span className="doc-icon"><StudioIcon name={active.icon} size={34}/></span><h1>{active.label}</h1><p>Ce module est en préparation.</p><button type="button" className="primary-button" onClick={() => choose("home")}>Retour à la bibliothèque <StudioIcon name="arrow" size={18}/></button></section>}
+          {active.ready ? <Suspense fallback={<div className="document-loading" role="status">Chargement du document…</div>}><ActiveDocument onPreview={setPreview}/></Suspense> : <section className={`pending-page tone-${groupOf(active).tone}`}><span className="doc-icon"><StudioIcon name={active.icon} size={34}/></span><h1>{active.label}</h1><p>Ce module est en préparation.</p><button type="button" className="primary-button" onClick={() => choose("home")}>Retour à la bibliothèque <StudioIcon name="arrow" size={18}/></button></section>}
         </div> : <Home filter={filter} setFilter={setFilter} favourites={favourites} toggleFavourite={toggleFavourite} onOpen={choose}/>}
       </main>
+      {preview && <Suspense fallback={<div className="pdf-loading-overlay" role="status">Ouverture de l’aperçu PDF…</div>}><PdfPreview preview={preview} onClose={() => setPreview(null)}/></Suspense>}
       <dialog className="command-dialog" ref={searchDialog} aria-labelledby="command-heading" onCancel={() => setSearchOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setSearchOpen(false); }}>
         <section className="command-content">
           <h2 id="command-heading" className="sr-only">Rechercher un document</h2>

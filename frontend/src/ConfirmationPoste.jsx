@@ -163,7 +163,7 @@ function creerConfirmation(donnees) {
   });
 
   const fichier = donnees.matricule.replace(/[^a-zA-Z0-9_-]/g, "_");
-  pdf.save(`confirmation-au-poste-${fichier}.pdf`);
+  return { bytes: pdf.output("arraybuffer"), filename: `confirmation-au-poste-${fichier}.pdf`, title: "Confirmation au poste" };
 }
 
 function Champ({ id, label, icon, children }) {
@@ -175,7 +175,7 @@ function Champ({ id, label, icon, children }) {
   );
 }
 
-export default function ConfirmationPoste() {
+export default function ConfirmationPoste({ onPreview }) {
   const [donnees, setDonnees] = useState(() => ({
     matricule: "", civilite: "", nom: "", poste: "", direction: "",
     dateCourrier: dateLocale(), dateEffet: "", reference: "",
@@ -247,7 +247,7 @@ export default function ConfirmationPoste() {
     }
     setGeneration(true);
     try {
-      creerConfirmation(valeurs);
+      onPreview(creerConfirmation(valeurs));
     } catch (cause) {
       setErreur(cause.message || "Impossible de générer la confirmation au poste.");
     } finally {
@@ -299,7 +299,7 @@ export default function ConfirmationPoste() {
               <input id="confirmation-reference" required maxLength={60} value={donnees.reference} onChange={(e) => modifier("reference", e.target.value)} placeholder={`N° SO-…/${new Date().getFullYear()}/RH`}/>
             </Champ>
           </fieldset>
-          <button className="pdf-button" type="submit" disabled={chargement || generation}><StudioIcon name="download" size={19}/> {generation ? "Génération…" : "Télécharger la confirmation PDF"}</button>
+          <button className="pdf-button" type="submit" disabled={chargement || generation}><StudioIcon name="eye" size={19}/> {generation ? "Génération…" : "Aperçu de la confirmation PDF"}</button>
         </form>
       </section>
     </div>

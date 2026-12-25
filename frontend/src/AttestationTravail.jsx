@@ -70,7 +70,7 @@ function ligneMixte(pdf, segments, centreX, y) {
   });
 }
 
-async function creerAttestation(collaborateur, options) {
+function creerAttestation(collaborateur, options) {
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
   const marge = 20;
   const centre = 105;
@@ -273,7 +273,7 @@ async function creerAttestation(collaborateur, options) {
   pdf.text(": Dossier administratif", marge + pdf.getTextWidth("NB") + 1, pied);
 
   const nomFichier = collaborateur.matricule.replace(/[^a-zA-Z0-9_-]/g, "_");
-  pdf.save(`attestation-${nomFichier}.pdf`);
+  return { bytes: pdf.output("arraybuffer"), filename: `attestation-${nomFichier}.pdf`, title: "Attestation de travail" };
 }
 
 // "Du X jusqu'au Y" ou "Depuis le X jusqu'à ce jour" (date_depart null)
@@ -284,7 +284,7 @@ function texteperiodeSafe(evolution) {
     : `Depuis le ${debut} jusqu'à ce jour`;
 }
 
-export default function AttestationTravail() {
+export default function AttestationTravail({ onPreview }) {
   const [matricule, setMatricule] = useState("");
   const [collaborateur, setCollaborateur] = useState(null);
   const [erreur, setErreur] = useState("");
@@ -429,11 +429,12 @@ export default function AttestationTravail() {
                 className="pdf-button"
                 type="button"
                 disabled={!civiliteDepuisSexe(collaborateur.sexe)}
-                onClick={() =>
-                  creerAttestation(collaborateur, { reference })
-                }
+                onClick={() => {
+                  try { onPreview(creerAttestation(collaborateur, { reference })); }
+                  catch (cause) { setErreur(cause.message || "Impossible de générer le PDF."); }
+                }}
               >
-                <StudioIcon name="download" size={19}/> Télécharger l’attestation PDF
+                <StudioIcon name="eye" size={19}/> Aperçu de l’attestation PDF
               </button>
             </section>
           )}

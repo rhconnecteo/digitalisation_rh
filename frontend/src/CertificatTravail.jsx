@@ -446,10 +446,10 @@ function creerCertificat(collaborateur, options) {
   pdf.setTextColor(0);
 
   const nomFichier = collaborateur.matricule.replace(/[^a-zA-Z0-9_-]/g, "_");
-  pdf.save(`certificat-travail-${nomFichier}.pdf`);
+  return { bytes: pdf.output("arraybuffer"), filename: `certificat-travail-${nomFichier}.pdf`, title: "Certificat de travail" };
 }
 
-export default function CertificatTravail() {
+export default function CertificatTravail({ onPreview }) {
   const [matricule, setMatricule] = useState("");
   const [collaborateur, setCollaborateur] = useState(null);
   const [erreur, setErreur] = useState("");
@@ -657,15 +657,12 @@ export default function CertificatTravail() {
               className="certificat-pdf-button"
               type="button"
               disabled={!peutGenerer || !civiliteDepuisSexe(collaborateur.sexe)}
-              onClick={() =>
-                creerCertificat(collaborateur, {
-                  reference,
-                  dernierJour,
-                  postes,
-                })
-              }
+              onClick={() => {
+                try { onPreview(creerCertificat(collaborateur, { reference, dernierJour, postes })); }
+                catch (cause) { setErreur(cause.message || "Impossible de générer le PDF."); }
+              }}
             >
-              <StudioIcon name="download" size={19}/> Télécharger le certificat PDF
+              <StudioIcon name="eye" size={19}/> Aperçu du certificat PDF
             </button>
           </section>
         )}

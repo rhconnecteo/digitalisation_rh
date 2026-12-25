@@ -29,6 +29,12 @@ const iconPaths = {
   collapse: <><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m7-10-3 3 3 3"/></>,
   expand: <><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m4-10 3 3-3 3"/></>,
   menu: <><path d="M4 6h16M4 12h16M4 18h16" /></>,
+  eye: <><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></>,
+  plus: <path d="M12 5v14M5 12h14"/>,
+  minus: <path d="M5 12h14"/>,
+  fit: <><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="9" y="7" width="6" height="10" rx="1"/></>,
+  hand: <><path d="M8 12V6a1.5 1.5 0 0 1 3 0v4-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a1.6 1.6 0 0 1 2.6-1.8Z"/></>,
+
 };
 
 export default function StudioIcon({ name, size = 20, className = "" }) {
