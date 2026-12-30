@@ -1,0 +1,198 @@
+/* A local, silent, vector-based illustration. No requests or media downloads. */
+.document-motion {
+  --motion-duration:16000ms;
+  --motion-state:running;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(225px,.85fr) minmax(0,1.65fr);
+  min-height:216px;
+  isolation:isolate;
+  overflow:hidden;
+  margin:0 0 16px;
+  border:1px solid #fff;
+  border-radius:19px;
+  background:
+    radial-gradient(ellipse at 78% 48%,#d7dfce 0%,#e7ebe1 31%,transparent 61%),
+    linear-gradient(115deg,#fcfcf9 0%,#f5f6f0 66%,#f1f2ec 100%);
+  box-shadow:var(--shadow-out, 6px 6px 14px #c4c6bb55),inset 0 1px 0 #fff;
+  color:#293128;
+}
+.document-motion--paused{--motion-state:paused}
+.document-motion__copy {
+  position:relative;z-index:1;
+  padding:17px 0 16px 22px;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+}
+.document-motion__eyebrow {
+  display:flex;gap:7px;align-items:center;
+  margin:0 0 8px;font-size:10px;font-weight:700;
+  letter-spacing:.10em;text-transform:uppercase;color:#596a50;
+}
+.document-motion__eyebrow>span{
+  width:6px;height:6px;border-radius:50%;background:#87977b;box-shadow:0 0 9px #87977b40;
+}
+.document-motion h2{
+  color:#293128;margin:0;
+  font:500 clamp(24px,2.35vw,37px)/1.04 var(--serif,Georgia,serif);
+  letter-spacing:-.035em;
+}
+.document-motion__description{
+  color:#5b6657;font-size:12px;line-height:1.5;
+  max-width:275px;margin:9px 0 13px;
+}
+.document-motion__controls{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.motion-control{
+  color:#684831;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:31px;padding:5px 9px;border:1px solid #dfe3d8;
+  border-radius:18px;font-size:11px;font-weight:650;background:#f9faf5;box-shadow:var(--shadow-small);
+}
+.motion-control:hover{background:#e4e9dd;border-color:#d3dacb}
+.motion-control:active{box-shadow:var(--shadow-in)}
+.motion-control:focus-visible{outline:2px solid #876449;outline-offset:2px}
+.motion-replay{width:31px;padding:0}
+.motion-example{font-size:10px;color:#6c7567;margin-left:3px}
+.document-motion__visual{
+  position:relative;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:4px 11px 4px 0;
+}
+.motion-scene{
+  display:block;width:100%;height:205px;max-width:660px;overflow:visible;
+  flex:none;transform:translateY(-9px);
+}
+.document-motion__timeline{
+  position:absolute;bottom:11px;left:50%;transform:translateX(-50%);width:min(220px,66%);
+  text-align:center;display:flex;flex-direction:column;gap:5px;pointer-events:none;
+}
+.motion-phase{position:relative;min-height:14px;white-space:nowrap;font-size:10px;color:#56634e;font-weight:600}
+.motion-phase>span{position:absolute;inset:0;opacity:0}
+.motion-progress{height:2px;background:#c8d1c1;overflow:hidden;border-radius:3px}
+.motion-progress>span{display:block;height:100%;background:#708465;transform-origin:left;border-radius:3px;--motion-animation:motion-progress var(--motion-duration) linear infinite both}
+
+/* CSS timeline is shared across all objects. Specificity keeps a user-initiated
+   play button functional in reduced-motion mode; the component starts paused. */
+.document-motion .motion-animated{
+  animation:var(--motion-animation)!important;
+  animation-play-state:var(--motion-state)!important;
+}
+.motion-sheet-a{--motion-animation:motion-sheet-a var(--motion-duration) cubic-bezier(.34,.04,.25,.99) infinite both}
+.motion-sheet-b{--motion-animation:motion-sheet-b var(--motion-duration) cubic-bezier(.34,.04,.25,.99) infinite both}
+.motion-sheet-c{--motion-animation:motion-sheet-c var(--motion-duration) cubic-bezier(.34,.04,.25,.99) infinite both}
+.motion-sheet-d{--motion-animation:motion-sheet-d var(--motion-duration) cubic-bezier(.34,.04,.25,.99) infinite both}
+.motion-main-paper{--motion-animation:motion-main-paper var(--motion-duration) cubic-bezier(.3,.05,.2,1) infinite both}
+.motion-signature{--motion-animation:motion-signature var(--motion-duration) linear infinite both;stroke-dasharray:100;stroke-dashoffset:100}
+.motion-pen{--motion-animation:motion-pen var(--motion-duration) linear infinite both;opacity:0}
+.motion-fold-bottom{--motion-animation:motion-fold-bottom var(--motion-duration) cubic-bezier(.28,.12,.21,1) infinite both;transform-origin:0 0}
+.motion-fold-front{--motion-animation:motion-fold-front var(--motion-duration) linear infinite both}
+.motion-fold-back{--motion-animation:motion-fold-back var(--motion-duration) linear infinite both;opacity:0}
+.motion-crease{--motion-animation:motion-crease var(--motion-duration) linear infinite both;opacity:0}
+.motion-envelope{--motion-animation:motion-envelope var(--motion-duration) cubic-bezier(.2,.6,.3,1) infinite both;opacity:0}
+.motion-envelope-opening{--motion-animation:motion-envelope-opening var(--motion-duration) cubic-bezier(.25,.1,.25,1) infinite both;transform-origin:0 0}
+.motion-envelope-flap{--motion-animation:motion-envelope-flap var(--motion-duration) cubic-bezier(.25,.1,.25,1) infinite both;transform-origin:0 0}
+.motion-envelope-seal{--motion-animation:motion-envelope-seal var(--motion-duration) cubic-bezier(.25,.3,.28,1.2) infinite both;opacity:0}
+.motion-phase-1{--motion-animation:motion-caption-1 var(--motion-duration) linear infinite both}
+.motion-phase-2{--motion-animation:motion-caption-2 var(--motion-duration) linear infinite both}
+.motion-phase-3{--motion-animation:motion-caption-3 var(--motion-duration) linear infinite both}
+.motion-phase-4{--motion-animation:motion-caption-4 var(--motion-duration) linear infinite both}
+.motion-phase-5{--motion-animation:motion-caption-5 var(--motion-duration) linear infinite both}
+@keyframes motion-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes motion-sheet-a{
+  0%,100%{transform:translate(-48px,5px) rotate(-10deg) scale(.88);opacity:1}
+  4%{opacity:1}
+  15%,20%{transform:translate(-175px,-22px) rotate(-26deg) scale(.86);opacity:1}
+  32%,64%{transform:translate(-16px,5px) rotate(-12deg) scale(.94);opacity:1}
+  73%,86%{transform:translate(-64px,16px) rotate(-12deg) scale(.88);opacity:1}
+  91%,96%{transform:translate(-51px,4px) rotate(-10deg) scale(.86);opacity:0}
+}
+@keyframes motion-sheet-b{
+  0%,100%{transform:translate(-25px,2px) rotate(-2deg) scale(.91);opacity:1}
+  5%{opacity:1}
+  15%,20%{transform:translate(-92px,24px) rotate(16deg) scale(.96);opacity:1}
+  32%,64%{transform:translate(-9px,-4px) rotate(-5deg) scale(.98);opacity:1}
+  73%,86%{transform:translate(-68px,13px) rotate(-5deg) scale(.88);opacity:1}
+  91%,96%{transform:translate(-30px,1px) rotate(-2deg) scale(.9);opacity:0}
+}
+@keyframes motion-sheet-c{
+  0%,100%{transform:translate(20px,1px) rotate(7deg) scale(.89);opacity:1}
+  6%{opacity:1}
+  15%,20%{transform:translate(114px,-20px) rotate(22deg) scale(.87);opacity:1}
+  32%,64%{transform:translate(12px,5px) rotate(9deg) scale(.97);opacity:1}
+  73%,86%{transform:translate(-60px,13px) rotate(7deg) scale(.88);opacity:1}
+  91%,96%{transform:translate(17px,1px) rotate(7deg) scale(.89);opacity:0}
+}
+@keyframes motion-sheet-d{
+  0%,100%{transform:translate(42px,0px) rotate(12deg) scale(.84);opacity:1}
+  7%{opacity:1}
+  15%,20%{transform:translate(190px,16px) rotate(31deg) scale(.81);opacity:1}
+  32%,64%{transform:translate(19px,-5px) rotate(14deg) scale(.91);opacity:1}
+  73%,86%{transform:translate(-55px,12px) rotate(13deg) scale(.81);opacity:1}
+  91%,96%{transform:translate(38px,0px) rotate(12deg) scale(.84);opacity:0}
+}
+@keyframes motion-main-paper{
+  0%,100%{transform:translate(0,0) rotate(-5deg) scale(.85);opacity:1}
+  15%,20%{transform:translate(9px,-5px) rotate(5deg) scale(.91);opacity:1}
+  32%,58%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
+  70%,72%{transform:translate(0,4px) rotate(0) scale(1);opacity:1}
+  80%{transform:translate(148px,1px) rotate(0) scale(.92);opacity:1}
+  86%{transform:translate(148px,58px) rotate(0) scale(.92);opacity:1}
+  87%,94%{transform:translate(148px,58px) scale(.92);opacity:0}
+  95%{transform:translate(0,0) rotate(-5deg) scale(.75);opacity:0}
+  99%{transform:translate(0,0) rotate(-5deg) scale(.85);opacity:1}
+}
+@keyframes motion-signature{
+  0%,35%{stroke-dashoffset:100}
+  56%,93%{stroke-dashoffset:0}
+  94%,100%{stroke-dashoffset:100}
+}
+@keyframes motion-pen{
+  0%,31%{transform:translate(81px,-24px) rotate(8deg);opacity:0}
+  35%{transform:translate(-32px,53px);opacity:1}
+  38%{transform:translate(-22px,42px)}
+  41%{transform:translate(-14px,47px)}
+  44%{transform:translate(-8px,40px)}
+  47%{transform:translate(-1px,54px)}
+  50%{transform:translate(10px,45px)}
+  53%{transform:translate(22px,54px)}
+  56%{transform:translate(40px,51px);opacity:1}
+  61%{transform:translate(90px,-18px) rotate(12deg);opacity:0}
+  100%{transform:translate(81px,-24px) rotate(8deg);opacity:0}
+}
+@keyframes motion-fold-bottom{
+  0%,58%{transform:scaleY(1)}
+  63.8%{transform:scaleY(.045)}
+  64.1%{transform:scaleY(-.045)}
+  70%,93%{transform:scaleY(-1)}
+  94%,100%{transform:scaleY(1)}
+}
+@keyframes motion-fold-front{0%,63.8%{opacity:1}64%,93%{opacity:0}94%,100%{opacity:1}}
+@keyframes motion-fold-back{0%,63.8%{opacity:0}64%,93%{opacity:1}94%,100%{opacity:0}}
+@keyframes motion-crease{0%,57%{opacity:0}60%,91%{opacity:1}94%,100%{opacity:0}}
+@keyframes motion-envelope{
+  0%,68%{transform:translate(30px,11px) scale(.83);opacity:0}
+  74%,96%{transform:translate(0,0) scale(1);opacity:1}
+  99%,100%{transform:translate(25px,9px) scale(.92);opacity:0}
+}
+@keyframes motion-envelope-opening{0%,86%{transform:scaleY(1);opacity:1}88%{transform:scaleY(0);opacity:0}89%,98%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+@keyframes motion-envelope-flap{0%,86%{transform:scaleY(0);opacity:0}88%{opacity:1;transform:scaleY(.25)}91%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(0);opacity:0}}
+@keyframes motion-envelope-seal{0%,90%{opacity:0;transform:scale(.4)}92%,96%{opacity:1;transform:scale(1)}99%,100%{opacity:0;transform:scale(.85)}}
+@keyframes motion-caption-1{0%,18%{opacity:1;transform:translateY(0)}21%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes motion-caption-2{0%,19%{opacity:0;transform:translateY(3px)}22%,31%{opacity:1;transform:translateY(0)}34%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes motion-caption-3{0%,32%{opacity:0;transform:translateY(3px)}35%,56%{opacity:1;transform:translateY(0)}59%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes motion-caption-4{0%,57%{opacity:0;transform:translateY(3px)}60%,85%{opacity:1;transform:translateY(0)}88%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes motion-caption-5{0%,86%{opacity:0;transform:translateY(3px)}89%,96%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-3px)}}
+@media(max-width:1050px){
+  .document-motion{grid-template-columns:minmax(220px,1fr) minmax(0,1.5fr)}
+  .document-motion__copy{padding-left:17px}
+  .document-motion__visual{padding-right:4px}
+}
+@media(max-width:560px){
+  .document-motion{grid-template-columns:1fr;margin-bottom:13px}
+  .document-motion__copy{padding:15px 15px 0}
+  .document-motion h2{font-size:28px}
+  .motion-title-break{display:none}
+  .document-motion__description{max-width:none;margin:6px 0 9px}
+  .document-motion__visual{padding:0 5px 14px}
+  .motion-scene{height:160px;transform:translateY(-5px)}
+  .document-motion__timeline{bottom:10px}
+}
