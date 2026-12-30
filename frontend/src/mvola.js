@@ -125,12 +125,13 @@ function getCellData(cell, column, date1904) {
   const text = paddedText(value, cell);
   if (text.length > column.max) throw new Error(`maximum ${column.max} caractères`);
   if (column.key === "mvola") {
-    if (!/^\+?[\d\s().-]+$/.test(text) || text.replace(/\D/g, "").length < 8 || text.replace(/\D/g, "").length > 15) {
-      throw new Error("numéro de téléphone invalide");
+    // The payroll file uses the national number without the initial zero.
+    // Accept the same number with a leading zero or spaces, but export nine digits.
+    const number = text.replace(/\s/g, "").replace(/^0(?=3[468]\d{7}$)/, "");
+    if (!/^3[468]\d{7}$/.test(number)) {
+      throw new Error("9 chiffres, commençant par 34, 36 ou 38 (ex. 341234567)");
     }
-    if (typeof value === "number" && /^3\d{8}$/.test(text)) {
-      throw new Error("zéro initial potentiellement perdu : saisissez le numéro en texte (ex. 034…)");
-    }
+    return number;
   }
   return text;
 }

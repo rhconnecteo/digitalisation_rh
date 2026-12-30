@@ -125,7 +125,7 @@ export default function PaiementMvola({ onPreview }) {
         {!source && <div className="mvola-column-guide">
           <div className="mvola-guide-label">Ordre des colonnes</div>
           <div className="mvola-columns">{MVOLA_COLUMNS.map((column, index) => <div className="mvola-column" key={column.key}><span>{String.fromCharCode(65 + index)}</span><strong>{column.label}</strong>{column.optional && <small>Facultatif</small>}</div>)}</div>
-          <p className="mvola-caption">Conservez le numéro MVola au format texte (zéro initial). Taux : 25 ou 25 %. Date : JJ/MM/AAAA.</p>
+          <p className="mvola-caption">Numéro MVola : 9 chiffres sans espace (34, 36 ou 38). Taux : 25 ou 25 %. Date : JJ/MM/AAAA.</p>
         </div>}
 
         {error && <p className="message error" role="alert">{error}</p>}
