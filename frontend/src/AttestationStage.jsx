@@ -27,31 +27,12 @@ function formatDate(value) {
   return jour + " " + mois + " " + date.getUTCFullYear();
 }
 
-function calculerDuree(debut, fin) {
-  const start = dateUTC(debut);
-  const end = dateUTC(fin);
-  if (!start || !end || end < start) return "";
-  // La date de fin est incluse : du 2 février au 1er mai = 3 mois.
-  const limite = new Date(end);
-  limite.setUTCDate(limite.getUTCDate() + 1);
-  function ajouterMois(nombre) {
-    const result = new Date(start);
-    const jour = result.getUTCDate();
-    result.setUTCDate(1);
-    result.setUTCMonth(result.getUTCMonth() + nombre);
-    const dernierJour = new Date(result);
-    dernierJour.setUTCMonth(dernierJour.getUTCMonth() + 1, 0);
-    result.setUTCDate(Math.min(jour, dernierJour.getUTCDate()));
-    return result;
-  }
-  let mois = (limite.getUTCFullYear() - start.getUTCFullYear()) * 12 + limite.getUTCMonth() - start.getUTCMonth();
-  if (ajouterMois(mois) > limite) mois--;
-  const jours = Math.round((limite - ajouterMois(mois)) / 86400000);
-  const morceaux = [];
-  if (mois) morceaux.push(String(mois).padStart(2, "0") + " mois");
-  if (jours) morceaux.push(String(jours).padStart(2, "0") + (jours === 1 ? " jour" : " jours"));
-  return morceaux.join(" et ");
-}
+const DUREES_STAGE = [
+  { value: "01 mois", label: "1 mois" },
+  { value: "03 mois", label: "3 mois" },
+  { value: "06 mois", label: "6 mois" },
+  { value: "1 an", label: "1 an" },
+];
 
 // Mise en page mixte : mesure chaque segment normal ou gras et coupe les lignes longues.
 function texteMixte(pdf, segments, y, align = "left", taille = 11, maxWidth = 160) {
@@ -99,9 +80,8 @@ function texteMixte(pdf, segments, y, align = "left", taille = 11, maxWidth = 16
   return y;
 }
 
-function creerPDF(personne, dateFin, reference, civilite) {
+function creerPDF(personne, dateFin, reference, civilite, duree) {
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
-  const duree = calculerDuree(personne.date_embauche, dateFin);
   const dateJour = new Intl.DateTimeFormat("fr-FR", {
     day: "numeric", month: "long", year: "numeric", timeZone: "Indian/Antananarivo",
   }).format(new Date());
@@ -168,6 +148,7 @@ export default function AttestationStage({ onPreview }) {
   const [matricule, setMatricule] = useState("");
   const [personne, setPersonne] = useState(null);
   const [dateFin, setDateFin] = useState("");
+  const [duree, setDuree] = useState("");
   const [reference, setReference] = useState("");
   const [civilite, setCivilite] = useState("");
   const [chargement, setChargement] = useState(false);
@@ -177,6 +158,7 @@ export default function AttestationStage({ onPreview }) {
     event.preventDefault();
     setPersonne(null);
     setDateFin("");
+    setDuree("");
     setReference("");
     setCivilite("");
     setErreur("");
@@ -196,21 +178,23 @@ export default function AttestationStage({ onPreview }) {
     }
   }
 
-  const duree = calculerDuree(personne?.date_embauche, dateFin);
+  const debut = dateUTC(personne?.date_embauche);
+  const fin = dateUTC(dateFin);
+  const datesValides = Boolean(debut && fin && fin >= debut);
   const manquants = personne ? [
     [personne.nom_prenoms?.trim(), "nom et prénoms"],
     [dateUTC(personne.date_embauche), "date d’embauche"],
     [personne.rattachement?.trim(), "rattachement"],
     [personne.fonction?.trim(), "fonction"],
   ].filter(([valeur]) => !valeur).map(([, champ]) => champ) : [];
-  const valide = personne && !manquants.length && duree && reference.trim() && civilite;
+  const valide = personne && !manquants.length && datesValides && DUREES_STAGE.some(option => option.value === duree) && reference.trim() && civilite;
 
   function generer(event) {
     event.preventDefault();
     if (!valide) return;
     setErreur("");
     try {
-      const pdf = creerPDF(personne, dateFin, reference, civilite);
+      const pdf = creerPDF(personne, dateFin, reference, civilite, duree);
       onPreview({
         bytes: pdf.output("arraybuffer"),
         filename: "attestation-stage-" + personne.matricule.replace(/[^a-zA-Z0-9_-]/g, "_") + ".pdf",
@@ -260,13 +244,18 @@ export default function AttestationStage({ onPreview }) {
               <div><label htmlFor="stage-fin"><StudioIcon name="calendar" size={16}/> Date de fin de stage</label>
                 <input id="stage-fin" type="date" min={personne.date_embauche || undefined} value={dateFin} required
                   onChange={e => { setDateFin(e.target.value); setErreur(""); }} /></div>
+              <div><label htmlFor="stage-duree"><StudioIcon name="clock" size={16}/> Durée du stage</label>
+                <select id="stage-duree" value={duree} required onChange={e => { setDuree(e.target.value); setErreur(""); }}>
+                  <option value="">Sélectionner la durée</option>
+                  {DUREES_STAGE.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select></div>
               <div><label htmlFor="stage-reference"><StudioIcon name="hash" size={16}/> N° de référence</label>
                 <input id="stage-reference" value={reference} maxLength={70} required placeholder="N°SO-753/2026/RH"
                   onChange={e => { setReference(e.target.value); setErreur(""); }} /></div>
               <div><label><StudioIcon name="user" size={16}/> Signataire</label><p className="current-role"><strong>{SIGNATAIRE}</strong></p></div>
             </div>
-            {dateFin && !duree && <p className="message error">La date de fin doit être égale ou postérieure à la date d’embauche.</p>}
-            {duree && <p className="current-role">Durée du stage : <strong>{duree}</strong> · {formatDate(personne.date_embauche)} au {formatDate(dateFin)}</p>}
+            {dateFin && !datesValides && <p className="message error">La date de fin doit être égale ou postérieure à la date d’embauche.</p>}
+            {duree && <p className="current-role">Durée sélectionnée : <strong>{duree}</strong>{datesValides && <> · {formatDate(personne.date_embauche)} au {formatDate(dateFin)}</>}</p>}
             <button className="pdf-button" type="submit" disabled={!valide}><StudioIcon name="eye" size={19}/> Aperçu de l’attestation PDF</button>
           </form>
         </section>}
