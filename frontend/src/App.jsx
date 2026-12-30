@@ -10,6 +10,7 @@ import Mutation from "./Mutation.jsx";
 import RenouvellementPE from "./RenouvellementPE.jsx";
 import RenouvellementPP from "./RenouvellementPP.jsx";
 import StudioIcon from "./StudioIcon.jsx";
+import DocumentMotion from "./DocumentMotion.jsx";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 import "./studio.css";
 
@@ -85,6 +86,7 @@ function Home({ filter, setFilter, favourites, toggleFavourite, onOpen }) {
   const card = (doc) => <DocCard key={doc.id} doc={doc} onOpen={onOpen} favourite={favourites.includes(doc.id)} onFavourite={toggleFavourite}/>;
   return (
     <div className="studio-home">
+      <DocumentMotion/>
       <section className="home-section catalogue-section">
         <div className="section-heading"><h1>Documents RH</h1><span>{filtered.length} document{filtered.length !== 1 ? "s" : ""}</span></div>
         <div className="filter-tabs" aria-label="Filtrer les documents">
