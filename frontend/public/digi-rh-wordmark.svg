@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 38" role="img" aria-labelledby="title">
+  <title id="title">Digi RH</title>
+  <g fill="none" stroke="#fff9fb" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5h9c7.7 0 12 4.8 12 12s-4.3 12-12 12H4Z"/>
+    <path d="M34.5 14v15M71 14v15"/>
+    <path d="M60.5 14v15.1c0 4.2-3.1 5.4-7.5 5.4-2.9 0-5-.6-6.8-1.8M60.5 21.5c0 4.4-3.4 7.5-7.5 7.5s-7.5-3.1-7.5-7.5S48.9 14 53 14s7.5 3.1 7.5 7.5Z" stroke-width="3.8"/>
+    <path d="M88 29V5h10.4c5.1 0 8.5 2.7 8.5 7.2s-3.4 7.3-8.5 7.3H88m10.4 0L108 29M116 5v24m23-24v24m-23-12h23"/>
+  </g>
+  <g fill="#ecd0e5"><circle cx="34.5" cy="6.6" r="2.5"/><circle cx="71" cy="6.6" r="2.5"/></g>
+</svg>
