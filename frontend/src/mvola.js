@@ -213,19 +213,27 @@ export async function downloadMvolaTemplate() {
 }
 
 // Keep the wording and unfilled handwritten amount line of the supplied model.
+// Only values imported from Excel are bold, except the dates.
+const normal = text => ({ text, bold: false });
+const bold = text => ({ text, bold: true });
+
 function fields(row) {
   return [
-    `Matricule : ${row.matricule}`,
-    `Nom : ${row.nom}`,
-    `Prénoms : ${row.prenom}`,
-    `Direction : ${row.direction}`,
-    `Fonction : ${row.fonction}`,
-    `Numéro MVola : ${row.mvola}`,
-  ];
+    ["Matricule", row.matricule],
+    ["Nom", row.nom],
+    ["Prénoms", row.prenom],
+    ["Direction", row.direction],
+    ["Fonction", row.fonction],
+    ["Numéro MVola", row.mvola],
+  ].map(([label, value]) => [normal(`${label} : `), bold(value)]);
 }
 
 function authorization(row) {
-  return `Donne l’autorisation au Service « Paie » de la Direction des Ressources Humaines de la société CONNECTEO, de payer ${row.taux} % Ar (montant en lettres : ${AMOUNT_BLANK} Ariary) de mon salaire Base sur mon compte MVola.`;
+  return [
+    normal("Donne l’autorisation au Service « Paie » de la Direction des Ressources Humaines de la société CONNECTEO, de payer "),
+    bold(`${row.taux} %`),
+    normal(` Ar (montant en lettres : ${AMOUNT_BLANK} Ariary) de mon salaire Base sur mon compte MVola.`),
+  ];
 }
 const DECLARATION = "Je déclare avoir pris connaissance des conditions générales d’utilisation et de fonctionnement du Service MVola.";
 
@@ -250,15 +258,69 @@ export function createMvolaPdf(rows) {
   const width = 162;
   rows.forEach((row, index) => {
     if (index) pdf.addPage("a4");
-    pdf.setFont("helvetica", "normal");
+    pdf.setFont("helvetica", "bold");
     pdf.setFontSize(11);
     pdf.text(TITLE, x, 28, { maxWidth: width });
     pdf.setFont("times", "normal");
     pdf.setFontSize(12);
     let y = 47;
     function line(text, after = 5.3, lineHeight = 5.25) {
-      const lines = pdf.splitTextToSize(text, width);
-      pdf.text(lines, x, y, { lineHeightFactor: lineHeight / (12 * 25.4 / 72) });
+      // Wrap mixed-weight content using each run's actual font metrics.
+      // A label and its employee value can share the same baseline.
+      const runs = typeof text === "string" ? [normal(text)] : text;
+      const lines = [[]];
+      let used = 0;
+      let pending = null;
+      function measure(value, weight) {
+        pdf.setFont("times", weight ? "bold" : "normal");
+        return pdf.getTextWidth(value);
+      }
+      function append(value, weight) {
+        const current = lines.at(-1);
+        const last = current.at(-1);
+        if (last?.bold === weight) {
+          used -= measure(last.text, weight);
+          last.text += value;
+          used += measure(last.text, weight);
+        } else {
+          current.push({ text: value, bold: weight });
+          used += measure(value, weight);
+        }
+      }
+      function nextLine() {
+        lines.push([]);
+        used = 0;
+        pending = null;
+      }
+      for (const run of runs) {
+        for (const token of String(run.text ?? "").match(/\s+|\S+/g) ?? []) {
+          if (/^\s+$/.test(token)) {
+            if (used) pending = { text: token, bold: run.bold };
+            continue;
+          }
+          const tokenWidth = measure(token, run.bold);
+          const gap = pending ? measure(pending.text, pending.bold) : 0;
+          if (used && used + gap + tokenWidth > width) nextLine();
+          if (pending) append(pending.text, pending.bold);
+          pending = null;
+          if (tokenWidth <= width) append(token, run.bold);
+          else {
+            // An unusually long unbroken field must stay inside the page.
+            for (const character of token) {
+              if (used && used + measure(character, run.bold) > width) nextLine();
+              append(character, run.bold);
+            }
+          }
+        }
+      }
+      lines.forEach((parts, index) => {
+        let left = x;
+        for (const part of parts) {
+          pdf.setFont("times", part.bold ? "bold" : "normal");
+          pdf.text(part.text, left, y + index * lineHeight);
+          left += pdf.getTextWidth(part.text);
+        }
+      });
       y += lines.length * lineHeight + after;
     }
     line("Je, soussigné,");
@@ -281,7 +343,9 @@ export async function createMvolaWord(rows) {
     return new Paragraph({
       pageBreakBefore,
       spacing: { before, after, line: 300 },
-      children: [new TextRun({ text, font: title ? "Arial" : "Times New Roman", size: title ? 22 : 24 })],
+      children: (typeof text === "string" ? [normal(text)] : text).map(run => new TextRun({
+        text: run.text, bold: title || run.bold, font: title ? "Arial" : "Times New Roman", size: title ? 22 : 24,
+      })),
     });
   }
   rows.forEach((row, index) => {
