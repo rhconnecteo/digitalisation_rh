@@ -198,8 +198,8 @@ export default function App() {
       <aside className={`studio-sidebar${mobileOpen ? " studio-sidebar--open" : ""}`} aria-label="Menu principal">
         <div className="sidebar-heading">
           <button className="studio-brand" type="button" onClick={() => choose("home")} aria-label="Digi RH – accueil">
-            <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.svg?v=3`} alt="" width="46" height="46"/></span>
-            <span className="brand-copy"><img className="brand-wordmark" src={`${import.meta.env.BASE_URL}digi-rh-wordmark.svg`} alt="Digi RH"/><img className="brand-logo" src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></span>
+            <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}favicon.svg?v=4`} alt="" width="46" height="46"/></span>
+            <span className="brand-copy"><img className="brand-wordmark" src={`${import.meta.env.BASE_URL}digi-rh-wordmark.svg?v=4`} alt="Digi RH"/><img className="brand-logo" src={CONNECTEO_LOGO_BASE64} alt="Connecteo"/></span>
           </button>
           <button className="sidebar-close" type="button" aria-label="Fermer le menu latéral" onClick={() => setMobileOpen(false)}><StudioIcon name="close" size={21}/></button>
         </div>

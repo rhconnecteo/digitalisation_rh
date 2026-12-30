@@ -9,13 +9,13 @@
   isolation:isolate;
   overflow:hidden;
   margin:0 0 16px;
-  border:1px solid #e3c6db;
-  border-radius:17px;
+  border:1px solid #fff;
+  border-radius:19px;
   background:
-    radial-gradient(ellipse at 77% 52%,#ac6d9354 0%,transparent 52%),
-    linear-gradient(118deg,#3c253f 0%,#583653 48%,#784864 100%);
-  box-shadow:0 5px 22px #4b2b4121,inset 0 1px 0 #fff1fc36;
-  color:#fff9fc;
+    radial-gradient(ellipse at 78% 48%,#d7dfce 0%,#e7ebe1 31%,transparent 61%),
+    linear-gradient(115deg,#fcfcf9 0%,#f5f6f0 66%,#f1f2ec 100%);
+  box-shadow:var(--shadow-out, 6px 6px 14px #c4c6bb55),inset 0 1px 0 #fff;
+  color:#293128;
 }
 .document-motion--paused{--motion-state:paused}
 .document-motion__copy {
@@ -26,32 +26,33 @@
 .document-motion__eyebrow {
   display:flex;gap:7px;align-items:center;
   margin:0 0 8px;font-size:10px;font-weight:700;
-  letter-spacing:.10em;text-transform:uppercase;color:#f3cfdf;
+  letter-spacing:.10em;text-transform:uppercase;color:#596a50;
 }
 .document-motion__eyebrow>span{
-  width:6px;height:6px;border-radius:50%;background:#f5c4de;box-shadow:0 0 9px #f5c4de70;
+  width:6px;height:6px;border-radius:50%;background:#87977b;box-shadow:0 0 9px #87977b40;
 }
 .document-motion h2{
-  color:#fff9fc;margin:0;
+  color:#293128;margin:0;
   font:500 clamp(24px,2.35vw,37px)/1.04 var(--serif,Georgia,serif);
   letter-spacing:-.035em;
 }
 .document-motion__description{
-  color:#f2e2ed;font-size:12px;line-height:1.5;
+  color:#5b6657;font-size:12px;line-height:1.5;
   max-width:275px;margin:9px 0 13px;
 }
 .document-motion__controls{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
 }
 .motion-control{
-  color:#fff7fb;display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  min-height:31px;padding:5px 9px;border:1px solid #fce2f24c;
-  border-radius:7px;font-size:11px;font-weight:650;background:#fff8ff11;
+  color:#684831;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:31px;padding:5px 9px;border:1px solid #dfe3d8;
+  border-radius:18px;font-size:11px;font-weight:650;background:#f9faf5;box-shadow:var(--shadow-small);
 }
-.motion-control:hover{background:#fff8ff28;border-color:#ffe7f68a}
-.motion-control:focus-visible{outline:2px solid #f4cfed;outline-offset:2px}
+.motion-control:hover{background:#e4e9dd;border-color:#d3dacb}
+.motion-control:active{box-shadow:var(--shadow-in)}
+.motion-control:focus-visible{outline:2px solid #876449;outline-offset:2px}
 .motion-replay{width:31px;padding:0}
-.motion-example{font-size:10px;color:#ead0e0;margin-left:3px}
+.motion-example{font-size:10px;color:#6c7567;margin-left:3px}
 .document-motion__visual{
   position:relative;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
   padding:4px 11px 4px 0;
@@ -64,10 +65,10 @@
   position:absolute;bottom:11px;left:50%;transform:translateX(-50%);width:min(220px,66%);
   text-align:center;display:flex;flex-direction:column;gap:5px;pointer-events:none;
 }
-.motion-phase{position:relative;min-height:14px;white-space:nowrap;font-size:10px;color:#fae7f2;font-weight:600}
+.motion-phase{position:relative;min-height:14px;white-space:nowrap;font-size:10px;color:#56634e;font-weight:600}
 .motion-phase>span{position:absolute;inset:0;opacity:0}
-.motion-progress{height:2px;background:#ffffff27;overflow:hidden;border-radius:3px}
-.motion-progress>span{display:block;height:100%;background:#edcce2;transform-origin:left;border-radius:3px;--motion-animation:motion-progress var(--motion-duration) linear infinite both}
+.motion-progress{height:2px;background:#c8d1c1;overflow:hidden;border-radius:3px}
+.motion-progress>span{display:block;height:100%;background:#708465;transform-origin:left;border-radius:3px;--motion-animation:motion-progress var(--motion-duration) linear infinite both}
 
 /* CSS timeline is shared across all objects. Specificity keeps a user-initiated
    play button functional in reduced-motion mode; the component starts paused. */
