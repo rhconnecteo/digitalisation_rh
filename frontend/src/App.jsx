@@ -30,7 +30,7 @@ const groups = [
 
 const documents = [
   { id: "attestation-travail", label: "Attestation de travail", group: "attestations", icon: "certificate", description: "Attestation d’emploi et historique des fonctions.", Component: AttestationTravail, ready: true },
-  { id: "attestation-stage", label: "Attestation de stage", group: "attestations", icon: "graduation", Component: AttestationStage },
+  { id: "attestation-stage", label: "Attestation de stage", group: "attestations", icon: "graduation", Component: AttestationStage, ready: true },
   { id: "certificat-travail", label: "Certificat de travail", group: "attestations", icon: "award", description: "Certificat avec périodes, classification et groupe professionnel.", Component: CertificatTravail, ready: true },
   { id: "confirmation-poste", label: "Confirmation au poste", group: "contrats", icon: "check", Component: ConfirmationPoste, ready: true },
   { id: "avenant-salarial", label: "Avenant salarial", group: "contrats", icon: "coin", Component: AvenantSalarial },
