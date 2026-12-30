@@ -170,3 +170,41 @@ def rechercher_collaborateur(
         fonction_actuelle=evolution_active.fonction if evolution_active else None,
         evolutions=evolutions,
     )
+
+
+class CollaborateurStage(BaseModel):
+    matricule: str
+    nom_prenoms: str
+    sexe: str | None
+    date_embauche: date | None
+    rattachement: str | None
+    fonction: str | None
+
+
+@app.get("/api/collaborateurs/{matricule}/stage", response_model=CollaborateurStage)
+def rechercher_collaborateur_stage(
+    matricule: str = Path(min_length=1, max_length=50),
+) -> CollaborateurStage:
+    # Le rattachement et la fonction sont issus de la même ligne du collaborateur.
+    requete = """
+        SELECT matricule, nom_prenoms, sexe, date_embauche, rattachement, fonction
+        FROM public.collaborateur
+        WHERE matricule = %s
+        ORDER BY date_debut_fonction DESC NULLS LAST, id DESC
+        LIMIT 1
+    """
+    try:
+        with ouvrir_connexion() as connexion:
+            with connexion.cursor() as curseur:
+                curseur.execute(requete, (matricule.strip().upper(),))
+                ligne = curseur.fetchone()
+    except psycopg.Error as erreur:
+        logger.error("Échec de la recherche stage (%s)", type(erreur).__name__)
+        raise HTTPException(
+            status_code=503,
+            detail="Impossible de récupérer les informations du stage dans la base.",
+        ) from erreur
+
+    if not ligne:
+        raise HTTPException(status_code=404, detail="Aucun collaborateur trouvé.")
+    return CollaborateurStage(**{**ligne, "nom_prenoms": ligne["nom_prenoms"] or ""})
