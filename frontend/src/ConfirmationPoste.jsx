@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import StudioIcon from "./StudioIcon.jsx";
+import { civiliteDepuisSexe } from "./civilite.js";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 import { AXIAN_LOGO_BASE64 } from "./axianLogo.js";
 
@@ -42,11 +43,6 @@ function formaterDate(date) {
   return new Intl.DateTimeFormat("fr-FR", {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(valeur);
-}
-
-function civiliteDepuisSexe(sexe) {
-  const valeur = String(sexe ?? "").trim().toUpperCase();
-  return valeur === "M" ? "Monsieur" : valeur === "F" ? "Madame" : "";
 }
 
 function directionAvecArticle(direction) {

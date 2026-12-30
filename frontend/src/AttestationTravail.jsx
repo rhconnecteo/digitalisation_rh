@@ -1,5 +1,6 @@
 import { useState } from "react";
 import StudioIcon from "./StudioIcon.jsx";
+import { civiliteDepuisSexe } from "./civilite.js";
 import { jsPDF } from "jspdf";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 
@@ -36,13 +37,6 @@ function formaterDate(date) {
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
-}
-
-function civiliteDepuisSexe(sexe) {
-  const valeur = sexe?.trim().toUpperCase();
-  if (valeur === "M") return "Monsieur";
-  if (valeur === "F") return "Madame";
-  return "";
 }
 
 // Texte centré et souligné
@@ -141,7 +135,7 @@ function creerAttestation(collaborateur, options) {
   // --- Nom du collaborateur (format GRAS) ---
   appliquerFormat(pdf, GRAS);
   pdf.text(
-    `${civiliteDepuisSexe(collaborateur.sexe)} ${collaborateur.nom_prenoms}`,
+    `${options.civilite} ${collaborateur.nom_prenoms}`,
     centre,
     98 + intro.length * 5 + 10,
     { align: "center" },
@@ -290,12 +284,14 @@ export default function AttestationTravail({ onPreview }) {
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
   const [reference, setReference] = useState("");
+  const [civilite, setCivilite] = useState("");
 
   async function rechercher(event) {
     event.preventDefault();
     const cle = matricule.trim();
     if (!cle) {
       setCollaborateur(null);
+      setCivilite("");
       setErreur("Saisissez un matricule pour lancer la recherche.");
       return;
     }
@@ -303,6 +299,7 @@ export default function AttestationTravail({ onPreview }) {
     setChargement(true);
     setErreur("");
     setCollaborateur(null);
+    setCivilite("");
     try {
       const reponse = await fetch(
         `/api/collaborateurs/${encodeURIComponent(cle)}`,
@@ -312,6 +309,7 @@ export default function AttestationTravail({ onPreview }) {
         throw new Error(resultat.detail || "La recherche a échoué.");
       }
       setCollaborateur(resultat);
+      setCivilite(civiliteDepuisSexe(resultat.sexe));
     } catch (cause) {
       setErreur(
         cause instanceof TypeError
@@ -409,6 +407,14 @@ export default function AttestationTravail({ onPreview }) {
 
               <div className="options">
                 <div>
+                  <label htmlFor="attestation-civilite"><StudioIcon name="user" size={16}/> Civilité</label>
+                  <select id="attestation-civilite" value={civilite} onChange={(event) => setCivilite(event.target.value)} required>
+                    <option value="">Choisir la civilité</option>
+                    <option value="Madame">Madame</option>
+                    <option value="Monsieur">Monsieur</option>
+                  </select>
+                </div>
+                <div>
                   <label htmlFor="reference"><StudioIcon name="hash" size={16}/> N° de référence</label>
                   <input
                     id="reference"
@@ -418,19 +424,18 @@ export default function AttestationTravail({ onPreview }) {
                   />
                 </div>
               </div>
-              {!civiliteDepuisSexe(collaborateur.sexe) && (
+              {!civilite && (
                 <p className="message error" role="alert">
-                  Le sexe du collaborateur n’est pas renseigné avec M ou F dans la base.
-                  L’attestation ne peut pas être générée.
+                  Sélectionnez Monsieur ou Madame pour générer l’attestation.
                 </p>
               )}
 
               <button
                 className="pdf-button"
                 type="button"
-                disabled={!civiliteDepuisSexe(collaborateur.sexe)}
+                disabled={!civilite}
                 onClick={() => {
-                  try { onPreview(creerAttestation(collaborateur, { reference })); }
+                  try { onPreview(creerAttestation(collaborateur, { reference, civilite })); }
                   catch (cause) { setErreur(cause.message || "Impossible de générer le PDF."); }
                 }}
               >

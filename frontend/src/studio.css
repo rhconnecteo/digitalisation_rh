@@ -138,7 +138,8 @@ kbd{font-family:inherit;font-size:10px;background:white;border:1px solid #e6e0e5
 .certificat-history-table input{width:100%;min-width:85px;height:35px}
 .options,.certificat-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .options>div,.certificat-options>div{min-width:0;padding:10px 12px;background:#f7f5f7;border:1px solid var(--line);border-radius:8px}
-.options input,.certificat-options input{width:100%}
+.options input,.options select,.certificat-options input,.certificat-options select{width:100%}
+.certificat-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .certificat-link-button{border:0;background:none;color:#603661;text-align:left;font-weight:650;font-size:12px;padding:5px 0;text-decoration:underline}
 .certificat-note{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 10px}
 .confirmation-form{display:grid;gap:14px}

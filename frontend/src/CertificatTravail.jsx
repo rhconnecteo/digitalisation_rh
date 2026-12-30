@@ -1,5 +1,6 @@
 import { useState } from "react";
 import StudioIcon from "./StudioIcon.jsx";
+import { civiliteDepuisSexe } from "./civilite.js";
 import { jsPDF } from "jspdf";
 import { CONNECTEO_LOGO_BASE64 } from "./logo.js";
 import { AXIAN_LOGO_BASE64 } from "./axianLogo.js";
@@ -35,13 +36,6 @@ function formaterDate(date) {
     year: "numeric",
     timeZone: "UTC",
   }).format(valeur);
-}
-
-function civiliteDepuisSexe(sexe) {
-  const valeur = sexe?.trim().toUpperCase();
-  if (valeur === "M") return "Monsieur";
-  if (valeur === "F") return "Madame";
-  return "";
 }
 
 // "Du X au Y". Si date_depart est vide, la période va jusqu'au dernier jour
@@ -172,7 +166,7 @@ function creerCertificat(collaborateur, options) {
   // Fin d'emploi = "Date du dernier jour" saisie dans la plateforme
   const finEmploi = dateDernierJour || formaterDate(evolutions[n - 1]?.date_depart);
   const details = evolutions.map((_, index) => texteDetailPoste(options.postes?.[index]));
-  const civilite = civiliteDepuisSexe(collaborateur.sexe);
+  const civilite = options.civilite;
   const pronom = civilite === "Monsieur" ? "il" : "elle";
   const reference = options.reference.trim() || `N°SO-____/${annee}/RH`;
 
@@ -455,6 +449,7 @@ export default function CertificatTravail({ onPreview }) {
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
   const [reference, setReference] = useState("");
+  const [civilite, setCivilite] = useState("");
   const [dernierJour, setDernierJour] = useState("");
   // Une ligne { classification, groupe } par fonction, dans l'ordre de l'historique
   const [postes, setPostes] = useState([]);
@@ -476,6 +471,7 @@ export default function CertificatTravail({ onPreview }) {
     const cle = matricule.trim();
     if (!cle) {
       setCollaborateur(null);
+      setCivilite("");
       setErreur("Saisissez un matricule pour lancer la recherche.");
       return;
     }
@@ -483,6 +479,7 @@ export default function CertificatTravail({ onPreview }) {
     setChargement(true);
     setErreur("");
     setCollaborateur(null);
+    setCivilite("");
     try {
       const reponse = await fetch(`/api/collaborateurs/${encodeURIComponent(cle)}`);
       const resultat = await reponse.json();
@@ -492,6 +489,7 @@ export default function CertificatTravail({ onPreview }) {
 
       const evolutions = resultat.evolutions ?? [];
       setCollaborateur(resultat);
+      setCivilite(civiliteDepuisSexe(resultat.sexe));
       setPostes(
         evolutions.map((evolution) => ({
           classification: evolution.classification ?? "",
@@ -627,6 +625,14 @@ export default function CertificatTravail({ onPreview }) {
 
             <div className="certificat-options">
               <div>
+                <label htmlFor="certificat-civilite"><StudioIcon name="user" size={16}/> Civilité</label>
+                <select id="certificat-civilite" value={civilite} onChange={(event) => setCivilite(event.target.value)} required>
+                    <option value="">Choisir la civilité</option>
+                    <option value="Madame">Madame</option>
+                    <option value="Monsieur">Monsieur</option>
+                  </select>
+              </div>
+              <div>
                 <label htmlFor="certificat-reference"><StudioIcon name="hash" size={16}/> N° de référence</label>
                 <input
                   id="certificat-reference"
@@ -646,19 +652,18 @@ export default function CertificatTravail({ onPreview }) {
               </div>
             </div>
 
-            {!civiliteDepuisSexe(collaborateur.sexe) && (
+            {!civilite && (
               <p className="certificat-error" role="alert">
-                Le sexe du collaborateur n’est pas renseigné avec M ou F dans la base.
-                Le certificat ne peut pas être généré.
+                Sélectionnez Monsieur ou Madame pour générer le certificat.
               </p>
             )}
             <p className="certificat-note">Renseignez la classification, le groupe professionnel et la date du dernier jour.</p>
             <button
               className="certificat-pdf-button"
               type="button"
-              disabled={!peutGenerer || !civiliteDepuisSexe(collaborateur.sexe)}
+              disabled={!peutGenerer || !civilite}
               onClick={() => {
-                try { onPreview(creerCertificat(collaborateur, { reference, dernierJour, postes })); }
+                try { onPreview(creerCertificat(collaborateur, { reference, dernierJour, postes, civilite })); }
                 catch (cause) { setErreur(cause.message || "Impossible de générer le PDF."); }
               }}
             >
