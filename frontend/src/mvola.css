@@ -1,0 +1,65 @@
+/* The batch module uses the same ivory design system as the individual forms. */
+.mvola-heading{margin-bottom:16px;flex-wrap:wrap}
+.mvola-heading>div{flex:1;min-width:200px}
+.mvola-caption{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.mvola-template{flex:none;white-space:nowrap}
+.mvola-dropzone{display:flex;align-items:center;gap:13px;min-height:87px;padding:14px 16px;border:1px dashed #b4beaa;border-radius:14px;background:#f0f3eb;box-shadow:var(--shadow-in);transition:background .15s,border-color .15s}
+.mvola-dropzone--dragging{background:#e2ebd8;border-color:#75896a}
+.mvola-dropzone--loaded{border-style:solid;background:#edf0e7;box-shadow:none}
+.mvola-drop-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:13px;background:#e4eadc;color:var(--sage-ink);border:1px solid #fff;box-shadow:var(--shadow-small)}
+.mvola-drop-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.mvola-drop-copy strong{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.mvola-drop-copy span{color:var(--muted);font-size:12px}
+.mvola-dropzone>.primary-button{flex:none;white-space:nowrap}
+.mvola-clear{width:35px;height:35px;flex:none}
+.mvola-column-guide{margin-top:17px}
+.mvola-guide-label{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.mvola-columns{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.mvola-column{display:flex;align-items:flex-start;flex-direction:column;min-width:0;gap:5px;padding:10px 9px;background:var(--surface-bright);border:1px solid #fff;border-radius:10px;box-shadow:var(--shadow-small)}
+.mvola-column>span{font-size:11px;font-weight:750;color:var(--sage-ink);background:#e6eadf;border-radius:5px;padding:3px 7px}
+.mvola-column>strong{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.mvola-column>small{font-size:10px;color:var(--muted)}
+.mvola-column-guide>.mvola-caption{margin-top:11px}
+.mvola-workbook{margin-top:17px;min-width:0}
+.mvola-workbook-bar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.mvola-sheet{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px;max-width:320px}
+.mvola-sheet label{font-size:12px;font-weight:700;color:var(--ink)}
+.mvola-stats{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;color:var(--muted)}
+.mvola-stats>span,.mvola-stat-error{padding:8px 11px;border-radius:8px;background:#eceee6;border:1px solid #dce2d5;font-size:12px}
+.mvola-stats strong{font-size:14px;color:var(--ink)}
+.mvola-stat-valid{color:var(--sage-ink)}
+.mvola-stat-error{background:#fff0eb;color:#933e33;border-color:#efcac2}
+.mvola-stat-error strong{color:inherit}
+.mvola-stat-error.selected{box-shadow:inset 0 0 0 1px #ae5545}
+.mvola-warning{font-size:12px;border:1px solid #e6d1b4;background:#faf1e0;color:#79552f;padding:10px 12px;border-radius:9px;line-height:1.45;margin:8px 0 12px}
+.mvola-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface-bright)}
+.mvola-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:880px}
+.mvola-table th{white-space:nowrap;padding:10px 10px;background:#e8ece2;color:#515e4d;font-size:11px;font-weight:750}
+.mvola-table td{padding:10px;border-top:1px solid #e9ebe4;vertical-align:middle;color:var(--ink);max-width:220px;overflow-wrap:anywhere}
+.mvola-table tr:nth-child(even){background:#f3f5ee}
+.mvola-table .mvola-row-error{background:#fff0eb}
+.mvola-table .mvola-row-number{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.mvola-validation{min-width:180px;color:#923e36!important;font-size:11.5px}
+.mvola-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 15px;color:var(--muted);font-size:12px}
+.mvola-pagination>div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mvola-pagination button{width:33px;height:33px;padding:0}
+.mvola-pagination button:disabled{opacity:.45}
+.mvola-export{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:12px}
+.mvola-format{display:flex;flex-wrap:wrap;gap:4px;background:#ebeee5;border:1px solid #e0e4da;border-radius:13px;padding:4px;box-shadow:var(--shadow-in)}
+.mvola-format>button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:650;padding:9px 12px;border-radius:10px}
+.mvola-format>button.selected{border-color:#fff;background:var(--surface-bright);box-shadow:var(--shadow-small);color:var(--accent-strong)}
+.mvola-export-right{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.mvola-export-right>span{font-size:12px;color:var(--muted)}
+.mvola-word-note{margin-top:9px}
+@media(max-width:1120px){.mvola-columns{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){
+  .mvola-heading>div{min-width:0;flex:1}.mvola-template{width:100%}
+  .mvola-dropzone{padding:12px;flex-wrap:wrap}
+  .mvola-dropzone>.primary-button{width:100%}
+  .mvola-column{padding:9px 8px}
+  .mvola-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mvola-sheet{max-width:none;width:100%}
+  .mvola-export-right,.mvola-format{width:100%}
+  .mvola-format>button{flex:1}
+  .mvola-export-right{justify-content:flex-start}
+}

@@ -8,6 +8,7 @@ const iconPaths = {
   award: <><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></>,
   clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   flag: <path d="M5 21V4m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>,
+  upload: <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>,
   download: <><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></>,
   user: <><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></>,
   hash: <><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></>,

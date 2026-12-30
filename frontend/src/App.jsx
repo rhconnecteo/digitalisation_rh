@@ -18,12 +18,14 @@ const AttestationTravail = lazy(() => import("./AttestationTravail.jsx"));
 const CertificatTravail = lazy(() => import("./CertificatTravail.jsx"));
 const ConfirmationPoste = lazy(() => import("./ConfirmationPoste.jsx"));
 const PdfPreview = lazy(() => import("./PdfPreview.jsx"));
+const PaiementMvola = lazy(() => import("./PaiementMvola.jsx"));
 
 const groups = [
   { id: "attestations", label: "Attestations", tone: "mint", icon: "award" },
   { id: "contrats", label: "Contrats & avenants", tone: "blue", icon: "briefcase" },
   { id: "essai", label: "Période d’essai", tone: "amber", icon: "clock" },
   { id: "courriers", label: "Mouvements & courriers", tone: "rose", icon: "move" },
+  { id: "paie", label: "Paie", tone: "mint", icon: "coin" },
 ];
 
 const documents = [
@@ -40,6 +42,7 @@ const documents = [
   { id: "lettre-fin-pp", label: "Lettre de fin PP", group: "essai", icon: "flag", Component: LettreFinPP },
   { id: "mutation", label: "Mutation", group: "courriers", icon: "move", Component: Mutation },
   { id: "lettre-nomination", label: "Lettre de nomination", group: "courriers", icon: "star", Component: LettreNomination },
+  { id: "paiement-mvola", label: "Paiement MVola", group: "paie", icon: "coin", Component: PaiementMvola, ready: true },
 ];
 
 const groupOf = (doc) => groups.find((group) => group.id === doc.group);

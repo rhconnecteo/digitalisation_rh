@@ -5,11 +5,12 @@ import StudioIcon from "./StudioIcon.jsx";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-function downloadPdf(preview) {
-  const url = URL.createObjectURL(new Blob([preview.bytes], { type: "application/pdf" }));
+function downloadPreview(preview) {
+  const blob = preview.exportFile?.blob ?? new Blob([preview.bytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = preview.filename;
+  link.download = preview.exportFile?.filename ?? preview.filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -182,7 +183,7 @@ export default function PdfPreview({ preview, onClose }) {
     <dialog ref={dialogRef} className={`pdf-preview-dialog${expanded ? " pdf-preview-dialog--expanded" : ""}`} aria-labelledby="pdf-preview-heading" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="pdf-preview">
         <header className="pdf-preview-header">
-          <div className="pdf-preview-title"><span className="pdf-title-icon"><StudioIcon name="file" size={23}/></span><div><h2 id="pdf-preview-heading">{preview.title}</h2><p>{preview.filename}</p></div></div>
+          <div className="pdf-preview-title"><span className="pdf-title-icon"><StudioIcon name="file" size={23}/></span><div><h2 id="pdf-preview-heading">{preview.title}</h2><p>{preview.exportFile ? `Aperçu du contenu · ${preview.exportFile.filename}` : preview.filename}</p></div></div>
           <div className="pdf-preview-actions">
             <button type="button" className="pdf-tool pdf-expand" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? "Réduire la fenêtre d’aperçu" : "Agrandir la fenêtre d’aperçu"} title={expanded ? "Réduire la fenêtre" : "Agrandir la fenêtre"}><StudioIcon name="fit" size={20}/></button>
             <button type="button" className="pdf-tool pdf-close" aria-label="Fermer l’aperçu PDF" title="Fermer l’aperçu PDF" onClick={onClose}><StudioIcon name="close" size={22}/></button>
@@ -191,7 +192,14 @@ export default function PdfPreview({ preview, onClose }) {
         <div className="pdf-toolbar" aria-label="Commandes de l’aperçu">
           <div className="pdf-tool-group">
             <button type="button" className="pdf-tool" aria-label="Page précédente" disabled={!pdf || pageNumber <= 1 || !!error} onClick={() => goToPage(pageNumber - 1)}><StudioIcon name="chevron" className="reverse-icon" size={18}/></button>
-            <span className="pdf-page-count" aria-live="polite">{pdf ? `${pageNumber} / ${pdf.numPages}` : "— / —"}</span>
+            {pdf && pdf.numPages > 1 ? (
+              <span className="pdf-page-count"><input className="pdf-page-jump" key={pageNumber} type="number" min={1} max={pdf.numPages} defaultValue={pageNumber} aria-label="Aller à la page" onBlur={event => {
+                const next = Number(event.currentTarget.value);
+                const target = Number.isInteger(next) && next > 0 ? Math.min(pdf.numPages, next) : pageNumber;
+                event.currentTarget.value = String(target);
+                goToPage(target);
+              }} onKeyDown={event => { if (event.key === "Enter") event.currentTarget.blur(); }}/> / {pdf.numPages}</span>
+            ) : <span className="pdf-page-count" aria-live="polite">{pdf ? `${pageNumber} / ${pdf.numPages}` : "— / —"}</span>}
             <button type="button" className="pdf-tool" aria-label="Page suivante" disabled={!pdf || pageNumber >= pdf.numPages || !!error} onClick={() => goToPage(pageNumber + 1)}><StudioIcon name="chevron" size={18}/></button>
           </div>
           <div className="pdf-tool-group">
@@ -210,7 +218,7 @@ export default function PdfPreview({ preview, onClose }) {
         <footer className="pdf-preview-footer">
           <span>{dragging ? "Déplacement de la page" : "Vérifiez le document avant de l’extraire."}</span>
           <button className="secondary-button pdf-return" type="button" onClick={onClose}>Retour au formulaire</button>
-          <button className="primary-button pdf-download" type="button" disabled={!rendered && !error} onClick={() => downloadPdf(preview)}><StudioIcon name="download" size={19}/> Télécharger le PDF</button>
+          <button className="primary-button pdf-download" type="button" disabled={!rendered && !error} onClick={() => downloadPreview(preview)}><StudioIcon name="download" size={19}/> {preview.exportFile?.label ?? "Télécharger le PDF"}</button>
         </footer>
       </section>
     </dialog>

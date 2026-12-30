@@ -355,3 +355,6 @@ kbd{font-family:inherit;font-size:10px;background:#fbfbf7;border:1px solid #dedf
   .pdf-button,.certificat-pdf-button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.pdf-page-jump{width:50px;height:27px;border:1px solid var(--line);border-radius:6px;background:var(--surface-bright);color:var(--ink);font-size:12px;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield}
+.pdf-page-jump::-webkit-inner-spin-button,.pdf-page-jump::-webkit-outer-spin-button{appearance:none}
